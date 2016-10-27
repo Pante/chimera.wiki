@@ -1,6 +1,7 @@
 ### Requirements
 * Java 8 and above
-
+<br>
+<br>
 ### Maven Artifact
 ```XML
   <dependency>
@@ -9,10 +10,12 @@
       <version>1.0.0</version>
   </dependency>
 ```
-
+<br>
+<br>
 ### Javadocs
 * https://pante.github.io/XMC-Toolkit/
-
+<br>
+<br>
 ### Extending the XMCommand class
 ```Java
 public class AboutCommand extends XMCommand {
@@ -50,7 +53,8 @@ public class AboutCommand extends XMCommand {
 ```
 
 More examples can be found [here](https://github.com/Pante/XMC-Toolkit/tree/master/src/main/java/com/karusmc/xmc/commands)
-
+<br>
+<br>
 ### Creating a commands.xml file
 By default, the commands.xml replaces the commands section in the plugin.yml
 
@@ -80,7 +84,8 @@ The following creates defines a command with the name, "command" and a subcomman
   </command>
 </commands>
 ```
-
+<br>
+<br>
 ### Loading the commands.xml file
 For simplicity, you can use the [CommandManager](https://pante.github.io/XMC-Toolkit/com/karusmc/xmc/core/CommandManager) class as an entry point.
 
