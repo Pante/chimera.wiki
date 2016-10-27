@@ -1,7 +1,7 @@
 ### Requirements
 * Java 8 and above
 <br>
-<br>
+
 ### Maven Artifact
 ```XML
   <dependency>
