@@ -11,7 +11,7 @@
 ```
 
 ### Javadocs
-* [Javadocs](https://pante.github.io/XMC-Toolkit/)
+* https://pante.github.io/XMC-Toolkit/
 
 ### Extending the XMCommand class
 ```Java
