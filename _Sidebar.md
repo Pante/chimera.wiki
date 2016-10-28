@@ -8,7 +8,7 @@
     <li><a href = "">Using the Command Manager</a>
     <li><a href = "">Listening for registration events</a>
     <li><a href = "">Using the .util package</a>
-    <li><a href = "">Extending the parser</a>
+    <li><a href = "">Bundled commands</a>
   </ul>
 </ul>
 <ul>
