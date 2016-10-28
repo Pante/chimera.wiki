@@ -1,7 +1,7 @@
 <ul>
   <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki">Home</a>
   <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Getting-Started">Getting Started</a>
-  <li><a href = "">Documentation</a>
+  <li>Documentation
     <ul>
       <li><a href = "">Quickstart</a>
       <li><a href = "">Creating a simple command</a>
