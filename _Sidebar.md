@@ -9,6 +9,7 @@
     <li><a href = "">Listening for registration events</a>
     <li><a href = "">Using the .util package</a>
     <li><a href = "">Extending the parser</a>
+  </ul>
 </ul>
 <ul>
   <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
