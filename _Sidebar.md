@@ -1,2 +1,14 @@
-* [Home](https://github.com/Pante/XMC-Toolkit/wiki)
-* [Getting Started](https://github.com/Pante/XMC-Toolkit/wiki/Getting-Started)
+<ul>
+  <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki">Home</a>
+  <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Getting-Started">Getting Started</a>
+  <li><a href = "">Documentation</a>
+    <ul>
+      <li><a href = "">Quickstart</a>
+      <li><a href = "">Creating a simple command</a>
+      <li><a href = "">Commands.xml and Configuration.xml</a>
+      <li><a href = "">Registration event listener</a>
+      <li><a href = "">Extending the XML parser</a>
+      <li><a href = "">Utility classes</a>
+      <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
+    </ul>
+</ul>
