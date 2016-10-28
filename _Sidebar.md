@@ -6,7 +6,7 @@
       <li><a href = "">Quickstart</a>
       <li><a href = "">Creating a simple command</a>
       <li><a href = "">Commands.xml and Configuration.xml</a>
-      <li><a href = "">Registration event listener</a>
+      <li><a href = "">Command registration listener</a>
       <li><a href = "">Extending the XML parser</a>
       <li><a href = "">Utility classes</a>
       <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
