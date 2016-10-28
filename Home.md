@@ -10,7 +10,13 @@
 </ul>
 
 ## What is XMC?
-Boilerplate code is oftentimes the bane of maintainability in projects. XMC is a lightweight XML based command toolkit for Spigot that helps you reduce the boilerplate code by providing a clean(er) interface and classes. XMC does this by abstracting and extending portions of Spigot's command API that we felt is bloated or could be improved.
+Boilerplate code is oftentimes the bane of maintainability in projects. XMC is a lightweight XML based command toolkit for Spigot that helps reduce the amount of boilerplate code by implementing commonly used concepts and operations so you do not have to. XMC does this by abstracting and extending portions of Spigot's command API that are felt to be bloated or have room for improvement.
+
+**History of XMC**
+<br>
+<br>
+XMC evolved out of a need for a command toolkit that was lightweight and simple yet versatile enough for complex use cases. Work on XMC's precursor <a href = "https://github.com/Pante/CommandWork/commits/master">CommandWork</a> first started during May 2016 and has gone through multiple rewrites before taking on its final form.
+
 
 ## What is XMC used for?
 
