@@ -1,18 +1,16 @@
 <ul>
   <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki">Home</a>
-<ul>
----
-<a href = "https://github.com/Pante/XMC-Toolkit/wiki/Getting-Started">Getting Started</a>
-<ul>
-  <li><a href = "">Creating a simple command</a>
-  <li><a href = "">Commands.xml and Configuration.xml</a>
-  <li><a href = "">Using the CommandManager class</a>
-  <li><a href = "">Command registration listener</a>
-  <li><a href = "">Extending the XML parser</a>
-  <li><a href = "">Utility classes</a>
-  <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
+  <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Getting-Started">Getting Started</a>
+  <li> Examples
+  <ul>
+    <li><a href = "">Creating a command</a>
+    <li><a href = "">XML Documents</a>
+    <li><a href = "">Using the Command Manager</a>
+    <li><a href = "">Listening for registration events</a>
+    <li><a href = "">Using the .util package</a>
+    <li><a href = "">Extending the parser</a>
 </ul>
-  <li><a href = "">Bundled commands</a>
+<ul>
+  <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
   <li><a href = "https://github.com/Pante/XMC-Toolkit/releases">Releases</a>
 </ul>
----
