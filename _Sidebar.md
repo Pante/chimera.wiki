@@ -11,4 +11,5 @@
       <li><a href = "">Utility classes</a>
       <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
     </ul>
+  <li><a href = "https://github.com/Pante/XMC-Toolkit/releases>Releases</a>
 </ul>
