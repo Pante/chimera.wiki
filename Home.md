@@ -80,7 +80,7 @@ public boolean onCommand(CommandSender sender, Command cmd, String label, String
     }
 ```
 <br>
-The above rewritten using XMC's <a href = "https://pante.github.io/XMC-Toolkit/com/karusmc/xmc/util/Validator">Validator</a> class:
+The above rewritten using XMC's <a href = "https://pante.github.io/XMC-Toolkit/com/karusmc/xmc/util/Validator">`Validator`</a> class:
 ```Java
 public void execute(CommandSender sender, String[] args) {
         if (canUse(this, sender) && args.length == 0) {
