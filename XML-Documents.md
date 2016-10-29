@@ -78,12 +78,12 @@ XMC uses the <a href = "https://pante.github.io/XMC-Toolkit/com/karusmc/xmc/xml/
 | Tag Name | Attribute Name | Expected Values | Default Value(s) |
 | -------- | -------------- | --------------- | ---------------- |
 | `command`  | `name` | a name | NIL |
-| `meta` | `aliases` | a list of aliases separated by commas | empty list |
+| `meta` | `aliases` | a list of aliases separated by commas | "" |
 | `meta` | `description` | a description | "No description for command" |
 | `meta` | `usage` | a usage example | "No usage for command" |
-| `permission` | `permission` | the permission | No permission |
+| `permission` | `permission` | the permission | "" |
 | `permission` | `message` | message to display when user does not have permission | "You do not have permission to use this command."
 | `permission` | `allow-console` | "True" or "False" | false |
 | `cooldown` | `time` | the time in milliseconds | 0 |
 | `worlds` | `type` | "whitelist" or "blacklist" | NIL |
-| `worlds` | `list` | a list of world names separated by commas | empty list |
+| `worlds` | `list` | a list of world names separated by commas | "" |
