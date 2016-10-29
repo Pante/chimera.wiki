@@ -5,7 +5,6 @@
   <ul>
     <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Creating-a-command">Creating a command</a>
     <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/XML-Documents">XML Documents</a>
-    <li><a href = "">Listening for registration events</a>
     <li><a href = "">Bundled commands</a>
   </ul>
 </ul>
