@@ -5,7 +5,7 @@
 </ul>
 
 ## Getting Binaries
-Binaries can be downloaded from the releases tab. XMC should be maven-shaded into the plug-in jar.  
+Binaries can be downloaded from the releases tab. XMC should be maven-shaded into the plug-in jar. Requires Java 8 and above.
 
 Example for Maven:
 ```XML
