@@ -10,4 +10,5 @@
 <ul>
   <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
   <li><a href = "https://github.com/Pante/XMC-Toolkit/releases">Releases</a>
+  <li><a href = "https://github.com/Pante/XMC-Toolkit/blob/master/LICENSE">License</a>
 </ul>
