@@ -3,7 +3,7 @@
   <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Getting-Started">Getting Started</a>
   <li><a href = "">How to use</a>
   <ul>
-    <li><a href = "">Creating a command</a>
+    <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Creating-a-command">Creating a command</a>
     <li><a href = "">XML Documents</a>
     <li><a href = "">Using the Command Manager</a>
     <li><a href = "">Listening for registration events</a>
