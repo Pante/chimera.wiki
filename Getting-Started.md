@@ -24,6 +24,8 @@ compile group: 'com.karusmc', name: 'XMC', version: '1.0.0'
 
 ## Hello World!
 The simplest way of using XMC is as follows:
+
+Creating the `HelloWorldCommand`:
 ```Java
 public class HelloWorldCommand extends XMCommand {
     
@@ -37,7 +39,7 @@ public class HelloWorldCommand extends XMCommand {
     }
 }
 ```
-Writing the commands.xml document:
+Writing the `commands.xml` document:
 ```XML
 <?xml version = "1.0" encoding = "UTF-8"?>
 <!DOCTYPE commands SYSTEM "commands.dtd">
@@ -48,7 +50,7 @@ Writing the commands.xml document:
     </command>
 </commands>
 ```
-Loading the commands at runtime:
+Loading `HelloWorldCommand` from the `commands.xml` document:
 ```Java
 @Override
 public void onEnable() {
