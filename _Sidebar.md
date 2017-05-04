@@ -1,14 +1,15 @@
 <ul>
-  <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki">Home</a>
-  <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Getting-Started">Getting Started</a>
-  <li><a href = "">How to use</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki">Home</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/building">Building</a>
+  <li>Guide
   <ul>
-    <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/Creating-a-command">Creating a command</a>
-    <li><a href = "https://github.com/Pante/XMC-Toolkit/wiki/XML-Documents">XML Documents</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/animation">Animation</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/collection">Collection</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/commands">Commands</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/menu">Menu</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/misc">Misc</a>
   </ul>
-</ul>
-<ul>
-  <li><a href = "https://pante.github.io/XMC-Toolkit/">Javadocs</a>
-  <li><a href = "https://github.com/Pante/XMC-Toolkit/releases">Releases</a>
-  <li><a href = "https://github.com/Pante/XMC-Toolkit/blob/master/LICENSE">License</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/">JavaDoc</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/releases">Releases</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/blob/master/LICENSE">License</a>
 </ul>
