@@ -2,52 +2,28 @@
   <img src = "https://i.imgur.com/TA6hOBq.png"/>
 </p>
 
-Karus Commons is a utility library for assisting the development of Spigot plugins. It is designed to be intuitive to use and maintainable, hence the library depends on only the Spigot-API and neither CraftBukkit nor NMS.
+The Karus Commons project is a collection of open source libraries and tools which assist in the development of Spigot Plugins. Other than the Spigot-related utilities shipped with the commons library, Karus Commons provides automated generation and validation of files required by Spigot during compilation through the three little plugins. Further more, Karus Commons offers an annotation library with annotation processors for compile-time checks. 
 
-* Animation: Framework for animating all kinds of bars, i.e. ActionBars, BossBars, TitleBars except chocolate bars.
+In an attempt to reduce the maintenance burden and increase compatibility across several Spigot versions, the consensus which the development team has reached is to avoid the usage of CraftBukkit and NMS and rely solely on the API provided by Spigot.
 
-* Collections: Provides [type safe heterogenous containers](https://stevewedig.com/2014/08/28/type-safe-heterogenous-containers-in-java/) and some other stuff like a decorated map
+Here for the impatient and the new, a brief summary of the features offered by the Karus Commons project is provided.
 
-* Commands: A YAML based command framework which allows nested subcommands to be represented in a YAML file. Registration of tab completers for each argument is also supported along with localisation, and argument matching, and safely accessing the server's ```CommandMap```.
+##### Annotations
+The annotations library provides annotations and companion annotation processors which checks the class structures of annotated types at compile-time. Other than the aforementioned, the annotations library also provides annotations to better clarify and document the author's intention.
 
-* Effects: A particle effect rendering library derived from EffectLib without relying on CraftBukkit and NMS, not to mention it also renders the particles async. ```Less calculations on main thread = better TPS = happier players```.
+##### Commons
+The commons library offers a multitude of features from animations to localisation. Here again, for the impatient and the uninitiated, we provide a rundown of the offered features.
 
-* Graphics: A framework which facilitates the development of ```inventory``` GUIs. Allows the GUI to be subdivided into smaller regions for easier management. 
-
-* Items: Builders for ```ItemStack```s and their various ItemMeta types. Each ```ItemMeta```variant has a specialized builder to prevent the user from adding invalid data and blowing their foot off.
-
-* Locales: Makes localisation possible by building on the standard ```ResourceBundle``` system, but with the ```ResourceBundle``` being able to traverse through several folders both embedded and external to obtain the correct localisation file. Auto-detection of the player locale is also supported.
-
-* Misc. utilities: Makes the development of Spigot plugins more pleasant.
-  * Sweetening ```null``` checks:  An evil necessity and when overused leads to several nested conditional blocks which decreases readability. Karus Commons provides utilities for wrapping ```null``` checks into a single line. 
-  * Concurrency: Scheduling tasks are a staple for developing Spigot plugins, and Karus Commons provides ```BukkitRunnable``` implementations which implement the standard Java concurrency interfaces, i.e. ```Future```. Also, auto-closing locks and unchecked concurrency exceptions.
-  * Checked functions: Provides variants of the [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) functional interfaces which throws checked exceptions and utilities for wrapping the checked variants in their unchecked form.
-
-* World: Dynamically updating locations, utilities for manipulating ```vector```s and more.
-
-## Getting started
-**Requires Java 8 or later.**
-
-***
-_Java 8/9 artifact:_
-```XML
-<repository>
-  <id>karus-commons</id>
-  <url>https://repo.karuslabs.com/repository/karus-commons/snapshots/</url>
-</repository>
-
-<dependencies>
-  <dependency>
-      <groupId>com.karuslabs</groupId>
-      <artifactId>commons</artifactId>
-      <version>3.0.0-SNAPSHOT</version>
-  </dependency>
-</dependencies>
-```
-
-## Moar
-
-* The latest [Javadoc](https://repo.karuslabs.com/repository/karus-commons-project/3.0.0-SNAPSHOT/apidocs/overview-summary.html)
-
-* The [test plugin](https://github.com/Pante/Karus-Commons-Test)
-
+* [Animation](https://github.com/Pante/Karus-Commons/animation): Less hassle for animating all kinds of bars from `ActionBar`s to `TitleBar`s except for chocolate bars.
+* Collection: An assortment of niche collection classes that include [type safe heterogenous containers](https://stevewedig.com/2014/08/28/type-safe-heterogenous-containers-in-java/) and decorator collections.
+* [Commands](https://github.com/Pante/Karus-Commons/commands): An annotation and YAML hybrid command system with the best of both worlds that supports nested commands and localisation. To answer the frequent question, no, the development team will not "just use ACF and be done with it".
+* Configuration: Yet another assortment of `ConfigurationSection` related utilities.
+* [Effects](https://github.com/Pante/Karus-Commons/effects): Asynchronous particle rendering derived from EffectLib which does not rely on either NMS or CraftBukkit. According to our calculations, we have proven the following statement to be true; ```Less calculations on main thread = better TPS = happier players```
+* [Graphics](https://github.com/Pante/Karus-Commons/graphics): Facilities for the development of ```Inventory``` GUIs without the lost of one's sanity. Includes ```Inventory``` regions and buttons for better structured code.
+* [Item](https://github.com/Pante/Karus-Commons/items): Builders for ```ItemStack```s and each of the various types of ItemMeta to prevent the addition of invalid data and blowing an entire foot off.
+* [Localisation](https://github.com/Pante/Karus-Commons/locale): Extends the Java localisation library to retrieve ```ResourceBundle```s spread across several locations which may even be embedded or remote. Facilities for detection of the ```Player``` locale is also provided.
+* [Misc. utilities](https://github.com/Pante/Karus-Commons/miscellaneous): Contains utilities which do not fit in anywhere.
+  * Nullability: Facilities for one-line ```null``` checks and returning default values, and vice-versa.
+  * Concurrency: Provides standard concurrency interfaces, i.e. ```Future``` for Bukkit scheduling related classes. Auto-closable locks and unchecked concurrency exceptions are also included.
+  * Checked functions: Checked variants of the standard [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) interfaces and facilities to wrap the checked variants as its unchecked counterpart.
+* World: An assortment of vector manipulation utilities and dynamically updated locations.
