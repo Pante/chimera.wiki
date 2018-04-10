@@ -4,7 +4,7 @@
 
 The Karus Commons project is a collection of open source libraries and tools which assist in the development of Spigot Plugins. Other than the Spigot-related utilities shipped with the commons library, Karus Commons provides automated generation and validation of files required by Spigot during compilation through the three little plugins. Further more, Karus Commons offers an annotation library with annotation processors for compile-time checks. 
 
-In an attempt to reduce the maintenance burden and increase compatibility across several Spigot versions, the consensus which the development team has reached is to avoid the usage of CraftBukkit and NMS and rely solely on the API provided by Spigot.
+In an attempt to reduce the maintenance burden and increase compatibility across several Spigot versions, the development team has reached the consensus to avoid the usage of CraftBukkit and NMS and rely solely on the API provided by Spigot.
 
 Here for the impatient and the new, a brief summary of the features offered by the Karus Commons project is provided.
 
@@ -32,5 +32,5 @@ The commons library offers a multitude of features from animations to localisati
 The Three Little Plugins are Maven Plugins which provides the automated generation of the plugin.yml file and the subsequent validation of both the commands.yml and plugin.yml files. Each plugin is independent of the others and does not rely on the other two to function. It is however, recommended to use the three plugins in conjunction as each of the functionality complements the other two. A brief description of each plugin is provided.
 
 * [Plugin-Annotations](https://github.com/Pante/Karus-Commons/plugin-annotations): Provides annotations from which the plugin.yml is generated, annotation values will default to those present in the project's pom.xml.
-* [Plugin.yml Validation](https://github.com/Pante/Karus-Commons/plugin-validation): Validates the plugin.yml to allow errors to be found at compile-time rather than at runtime.
-* [Commands.yml Validation](https://github.com/Pante/Karus-Commons/command-validation): Validates the commands.yml to allow errors to be found at compile-time rather than at runtime.
+* [Plugin.yml Validation](https://github.com/Pante/Karus-Commons/plugin-validation): Validates the plugin.yml at compile-time which allows errors to be caught in the earlier stages of development rather than at runtime.
+* [Commands.yml Validation](https://github.com/Pante/Karus-Commons/command-validation): Validates the commands.yml at compile-time which allows errors to be caught in the earlier stages of development rather than at runtime.
