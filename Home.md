@@ -6,7 +6,7 @@ The Karus Commons project is a collection of open source libraries and tools whi
 
 In an attempt to reduce the maintenance burden and increase compatibility across several Spigot versions, the development team has reached the consensus to avoid the usage of CraftBukkit and NMS and rely solely on the API provided by Spigot.
 
-Here for the impatient and the new, is a brief summary of the features offered by the Karus Commons project is provided.
+Here for the impatient and the new, a brief summary of the features offered by the Karus Commons project is provided.
 
 ##### Annotations
 The annotations library provides annotations and companion annotation processors which checks the class structures of annotated types at compile-time. Other than the aforementioned, the annotations library also provides annotations to better clarify and document the author's intention.
