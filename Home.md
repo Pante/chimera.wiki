@@ -29,7 +29,7 @@ The commons library offers a multitude of features from animations to localisati
 * World: An assortment of vector manipulation utilities and dynamically updated locations.
 
 ##### Three Little Plugins
-The Three Little Plugins are Maven Plugins which provides the automated generation of the plugin.yml file and the subsequent validation of both the commands.yml and plugin.yml files. Each plugin is independent of the others and does not rely on the other two to function. It is however, recommended to use the three plugins in conjunction as each of the functionality complements the other two. A brief description of each plugin is provided.
+The Three Little Plugins are Maven Plugins which provides the automated generation of the plugin.yml file and the subsequent validation of both the commands.yml and plugin.yml files. Each plugin is independent of the others and does not rely on the other two to function. It is however, recommended to use the three plugins in conjunction as each plugin complements the other two. A brief description of each plugin is provided.
 
 * [Plugin-Annotations](https://github.com/Pante/Karus-Commons/plugin-annotations): Provides annotations from which the plugin.yml is generated, annotation values will default to those present in the project's pom.xml.
 * [Plugin.yml Validation](https://github.com/Pante/Karus-Commons/plugin-validation): Validates the plugin.yml at compile-time which allows errors to be caught in the earlier stages of development rather than at runtime.
