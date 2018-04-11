@@ -14,9 +14,9 @@
   </ul>
   <li><a href = "https://github.com/Pante/Karus-Commons/wiki/tree-little-plugins">The Three Little Plugins</a>
   <ul>
-    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/command-validation">Commands.yml Validation</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/plugin-annotations">Plugin Annotations</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/plugin-validation">Plugin.yml Validation</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/command validation">Commands.yml Validation</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/plugin annotations">Plugin Annotations</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/plugin validation">Plugin.yml Validation</a>
   </ul>
-  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/rfurther-reference">Further Reference</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/further reference">Further Reference</a>
 </ul>
