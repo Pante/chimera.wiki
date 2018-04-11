@@ -1,22 +1,22 @@
 <ul>
   <li><a href = "https://github.com/Pante/Karus-Commons/wiki">Home</a>
-  <li><a href = "https://github.com/Pante/Karus-Commons/building">Building</a>
-  <li><a href = "https://github.com/Pante/Karus-Commons/annotations">Annotations for Dummies</a>
-  <li><a href = "https://github.com/Pante/Karus-Commons/hitchhikers-guide-to-commons">Hitchhiker's Guide to Karus-Commons<a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/building">Building</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/annotations">Annotations for Dummies</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/hitchhikers-guide-to-commons">Hitchhiker's Guide to Karus-Commons<a>
   <ul>
-    <li><a href = "https://github.com/Pante/Karus-Commons/animation">Animation</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/commands">Commands</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/effects">Effects</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/graphics">Graphics</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/items">Items</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/locale">Locales</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/miscellaneous">Miscellaneous</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/animation">Animation</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/commands">Commands</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/effects">Effects</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/graphics">Graphics</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/items">Items</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/locale">Locales</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/miscellaneous">Miscellaneous</a>
   </ul>
-  <li><a href = "https://github.com/Pante/Karus-Commons/tree-little-plugins">The Three Little Plugins</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/tree-little-plugins">The Three Little Plugins</a>
   <ul>
-    <li><a href = "https://github.com/Pante/Karus-Commons/command-validation">Commands.yml Validation</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/plugin-annotations">Plugin Annotations</a>
-    <li><a href = "https://github.com/Pante/Karus-Commons/plugin-validation">Plugin.yml Validation</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/command-validation">Commands.yml Validation</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/plugin-annotations">Plugin Annotations</a>
+    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/plugin-validation">Plugin.yml Validation</a>
   </ul>
-  <li><a href = "https://repo.karuslabs.com/repository/karus-commons/snapshots/">Further Reference</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/rfurther-reference">Further Reference</a>
 </ul>
