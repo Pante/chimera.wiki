@@ -1,0 +1,3 @@
+Commons provides numerous classes for animating on-screen bars. Each class supports asynchronous rendering with localisation and fine grained control of how each frame is rendered. 
+
+In general, each on-screen bar is mirrored by a subclass of `Bar` with the rendering logic injected through the constructor in the form, `Supplier<BiFunction<Player, Context, String>>`. The specified `Supplier` is invoked before each call to `Bar.render(...)` and returns a `BiFunction` which is then invoked during each animation iteration. A `Supplier` is supplied instead of a raw `BiFunction` to allow the rendering logic to contain state.
