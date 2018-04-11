@@ -8,7 +8,11 @@ This `Bar` is rendered directly above the hotbar slots and relies on Spigot clas
 <img src = "" alt = "Rendered ActionBar"/>
 
 ```Java
-
+Supplier<BiFunction<Player, Context, String>> format = () -> (player, context) -> "Timer: " + context.getIterations();
+ActionBar bar = ActionBar.builder(plugin).iterations(10).period(20).translation(MessageTranslation.NONE).format(format).build();
+Result<Void> result = bar.render(players);
+...
+result.cancel(true); // Cancels the animtation
 ```
 
 #### [ProgressBar](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/animation/screen/ProgressBar.html)
@@ -17,7 +21,6 @@ This `Bar` represents a `BossBar` and was renamed to prevent naming conflicts wi
 <img src = "" alt = "Rendered ProgressBar"/>
 
 ```Java
-
 ```
 
 #### [SharedProgressBar](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/animation/screen/SharedProgressBar.html)
