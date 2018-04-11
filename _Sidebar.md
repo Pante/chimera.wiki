@@ -1,6 +1,6 @@
 <ul>
   <li><a href = "https://github.com/Pante/Karus-Commons/wiki">Home</a>
-  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/building">Building</a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/getting-started">Getting Started</a>
   <li><a href = "https://github.com/Pante/Karus-Commons/wiki/annotations">Annotations for Dummies</a>
   <li><a href = "https://github.com/Pante/Karus-Commons/wiki/hitchhikers-guide-to-commons">Hitchhiker's Guide to Karus-Commons<a>
   <ul>
