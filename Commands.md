@@ -26,6 +26,8 @@ class ExampleExecutor implements CommandExecutor {
 
 ### CommandExecutors
 
+### Completions
+
 ### Annotations
 
 ### YAML Syntax
