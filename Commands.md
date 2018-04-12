@@ -12,8 +12,8 @@ public class ExampePlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         commands = new Commands(this, new References());
-        commands.load("commands.yml"); // Relative path to commands.yml from src/main/resources
-        commands.register(new ExampleExecutor()); // Registers SomeCommandExecutor to "example"
+        commands.load("commands.yml"); // YAML file from which to load commands, relative to src/main/resources
+        commands.register(new ExampleExecutor()); // Registers the executor to the "example" command
     }
 
 }
@@ -24,5 +24,8 @@ class ExampleExecutor implements CommandExecutor {
 }
 ```
 
-##
+### CommandExecutors
 
+### Annotations
+
+### YAML Syntax
