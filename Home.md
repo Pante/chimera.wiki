@@ -28,9 +28,9 @@ The commons library offers a wide range of features from animations to localisat
   * Checked functions: Checked variants of the standard [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) interfaces and facilities to wrap the checked variants as its unchecked counterpart.
 * World: An assortment of vector manipulation utilities and dynamically updated locations.
 
-##### Three Little Plugins
-The Three Little Plugins are Maven Plugins which provides the automated generation of the plugin.yml file and the subsequent validation of both the commands.yml and plugin.yml files. Each plugin is independent of the others and does not rely on the other two to function. It is however, recommended to use the three plugins in conjunction as each plugin complements the other two. A brief description of each plugin is provided.
+##### The Maven Plugin Trinity
+The Maven Plugin Trinity are Maven Plugins which provides the automated generation of the plugin.yml file and the subsequent checking of both the commands.yml and plugin.yml files. Each plugin is independent of the others and does not rely on the other two to function. It is however, recommended to use the three plugins in conjunction as each plugin complements the other two. A brief description of each plugin is provided.
 
 * [Plugin-Annotations](https://github.com/Pante/Karus-Commons/wiki/plugin-annotations): Provides annotations from which the plugin.yml is generated, annotation values will default to those present in the project's pom.xml.
-* [Plugin.yml Validation](https://github.com/Pante/Karus-Commons/wiki/plugin-validation): Validates the plugin.yml at compile-time which allows errors to be caught in the earlier stages of development rather than at runtime.
-* [Commands.yml Validation](https://github.com/Pante/Karus-Commons/wiki/command-validation): Validates the commands.yml at compile-time which allows errors to be caught in the earlier stages of development rather than at runtime.
+* [Plugin.yml Lint](https://github.com/Pante/Karus-Commons/wiki/plugin-lint): Checks the plugin.yml at compile-time which allows errors to be caught in the earlier stages of development rather than at runtime.
+* [Commands.yml Lint](https://github.com/Pante/Karus-Commons/wiki/command-lint): Checks the commands.yml at compile-time which allows errors to be caught in the earlier stages of development rather than at runtime.
