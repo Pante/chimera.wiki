@@ -12,7 +12,7 @@
     <li><a href = "https://github.com/Pante/Karus-Commons/wiki/locale">Locales</a>
     <li><a href = "https://github.com/Pante/Karus-Commons/wiki/miscellaneous">Miscellaneous</a>
   </ul>
-  <li><a href = "https://github.com/Pante/Karus-Commons/wiki#the-maven-plugin-trinity">The Maven-Plugin trinity/a>
+  <li><a href = "https://github.com/Pante/Karus-Commons/wiki#the-maven-plugin-trinity">The Maven-Plugin trinity</a>
   <ul>
     <li><a href = "https://github.com/Pante/Karus-Commons/wiki/command-lint">Commands.yml Lint</a>
     <li><a href = "https://github.com/Pante/Karus-Commons/wiki/plugin-annotations">Plugin Annotations</a>
