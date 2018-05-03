@@ -1,7 +1,7 @@
-The Karus Commons project requires a minimum of Java 9 since `3.2.0-SNAPSHOT` while prior versions have a minimum requirement of Java 8. Both stable and nightly development binaries are hosted at [Karus Lab's repository](https://repo.karuslabs.com/#browse/browse/components:karus-commons), alternatively one can manually compile a specific project version from the source provided through the tagged [releases](https://github.com/Pante/Karus-Commons/releases). As a general guideline, the master branch always contains all unreleased, bleeding edge changes and work while the stable branch contains the latest stable and documented release.
+The Karus Commons project requires a minimum of Java 9 since `3.2.0-SNAPSHOT`, previous versions have a minimum requirement of Java 8. Both stable and nightly development binaries are hosted at [Karus Lab's repository](https://repo.karuslabs.com/#browse/browse/components:karus-commons), alternatively one can build a specific project version from the source provided through the tagged [releases](https://github.com/Pante/Karus-Commons/releases). As a general guideline, the master branch always contains all unreleased, bleeding edge changes and work while the stable branch contains the latest stable and documented release.
 
 ## Maven
-The Karus Commons Project is hosted at the [Karus Lab's repository](https://repo.karuslabs.com/#browse/browse/components:karus-commons). All projects which depend on this project require the following repository to be included in the `pom.xml`.
+The Karus Commons Project is hosted at the [Karus Lab's repository](https://repo.karuslabs.com/#browse/browse/components:karus-commons).
 ```XML
 <repository>
   <id>karus-commons</id>
