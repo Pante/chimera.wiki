@@ -45,9 +45,9 @@ Fundamentally, this implementation of `Completion` has the same behaviour to its
 
 | Completion | Description |
 | --- | --- |
-| [NONE](https://repo.karuslabs.com/repository/karus-commons-project/3.1.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#NONE) | Always returns an empty list |
-| [PLAYER_NAMES](https://repo.karuslabs.com/repository/karus-commons-project/3.1.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#PLAYER_NAMES) | Returns the names of online players which begin with a given argument |
-| [WORLD_NAMES](https://repo.karuslabs.com/repository/karus-commons-project/3.1.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#WORLD_NAMES) | Returns the names of loaded worlds which begin with a given argument |
+| [NONE](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#NONE) | Always returns an empty list |
+| [PLAYER_NAMES](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#PLAYER_NAMES) | Returns the names of online players which begin with a given argument |
+| [WORLD_NAMES](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#WORLD_NAMES) | Returns the names of loaded worlds which begin with a given argument |
 
  
 ### Annotations
