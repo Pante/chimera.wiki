@@ -27,7 +27,7 @@ class ExampleExecutor implements CommandExecutor {
 ### CommandExecutors
 Typically,  is  we are the most interested in the [`CommandExecutor`](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/CommandExecutor.html) class as it allows us to define the behaviour which a command will exhibit. An [`Arguments`](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/arguments/Arguments.html) instance is passed to the `CommandExecutor`, which provides both a shared [`Argument`](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/arguments/Argument.html) instance that allows type conversion and a [`Matcher`](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/arguments/Matcher.html) for argument matching. Arguments which are enclosed in `"` are treated as a single argument and the surrounding `"` removed. Additionally, a [`CommandSource`](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/CommandSource.html) which decorates a `CommandSender` and exposes methods for sending localised messages is provided. Lastly, the method accepts a [`Context`](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/Context.html) which stores the invoking command and its parent. A command will recursively delegate execution to a child command if possible. Each `CommandExecutor` can also be bound to commands using the methods described in the subsequent sections on [annotations](#annotations) and [YAML syntax](#yaml-syntax). 
 
-A teleport command is provided below as an example. 
+Here, an example of a teleport command is provided.
 ```Java
 ```
 
@@ -39,16 +39,26 @@ A teleport command is provided below as an example.
 | [ALIASES](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/Flag.html#ALIASES) | Lists all aliases of a command |
 | [DESCRIPTION](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/Flag.html#DESCRIPTION) | Displays a description of a command |
 | [HELP](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/Flag.html#HELP) | List the description and usage of all child commands which the sender has permission to use |
+<br/>
+
+Here, an example of a debug flag is provided.
+```Java
+
+```
 
 ### Completions
-Fundamentally, this implementation of `Completion` has the same behaviour to its Spigot counterpart. The sole difference is that it can be used with any command line argument. A command will recursively delegate completion to a child command if possible; otherwise if there is only a single argument and the command has child commands, it returns the child commands which begin with the argument. If all else fails, it calls the `Completion` bound to it. A `CachedCompletion` implementation contains a list of all possible suggestions and return those that begin with a given argument. Each `Completion` can be bound to commands using the methods described in the subsequent sections on [annotations](#annotations) and [YAML syntax](#yaml-syntax). Listed below are the bundled `Completion`s. A `Command` uses the `PLAYER_NAMES` completion by default.
+Fundamentally, this [`Completion`](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html) implementation has the same behaviour to its Spigot counterpart. The sole difference is that it can be used with any command line argument. A command will recursively delegate completion to a child command if possible; otherwise if there is only a single argument and the command has child commands, it returns the child commands which begin with the argument. If all else fails, it calls the `Completion` bound to it. A `CachedCompletion` implementation contains a list of all possible suggestions and return those that begin with a given argument. Each `Completion` can be bound to commands using the methods described in the subsequent sections on [annotations](#annotations) and [YAML syntax](#yaml-syntax). Listed below are the bundled `Completion`s. A `Command` uses the `PLAYER_NAMES` completion by default.
 
 | Completion | Description |
 | --- | --- |
 | [NONE](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#NONE) | Always returns an empty list |
 | [PLAYER_NAMES](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#PLAYER_NAMES) | Returns the names of online players which begin with a given argument |
 | [WORLD_NAMES](https://repo.karuslabs.com/repository/karus-commons-project/3.2.0-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/completion/Completion.html#WORLD_NAMES) | Returns the names of loaded worlds which begin with a given argument |
+<br/>
 
+Here, as an example, the PLAYER_NAMES implementation is provided.
+```Java
+```
  
 ### Annotations
 
