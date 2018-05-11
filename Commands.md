@@ -58,6 +58,18 @@ Fundamentally, this [`Completion`](https://repo.karuslabs.com/repository/karus-c
 
 Here, as an example, the PLAYER_NAMES implementation is provided.
 ```Java
+Completion PLAYER_NAMES = (sender, argument) -> {
+    Predicate<Player> predicate;
+    if (sender instanceof Player) {
+        Player source = (Player) sender;
+        predicate = player -> source.canSee(player) && player.getName().startsWith(argument);
+        
+    } else {
+        predicate = player -> player.getName().startsWith(argument);
+    }
+    
+    return sender.getServer().getOnlinePlayers().stream().filter(predicate).map(Player::getName).collect(toList());
+};
 ```
  
 ### Annotations
