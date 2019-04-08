@@ -5,7 +5,7 @@
 ***
 Chimera is a repository of open source projects that aims to assist in the development of Spigot plugins. A flagship feature of this project is the command framework that provides interoperability between Mojang's native command framework, [Brigadier](https://github.com/Mojang/brigadier) and Spigot plugins. To our knowledge, this command framework is the only one that directly extends and exposes Brigadier without losing type information. Unlike other frameworks, we rely on NMS instead of reflection for better performance.
 
-Please view [Chimera Commands](https://github.com/Pante/Chimera/wiki/commands) and [Getting Started with Chimera Commands](https://github.com/Pante/Chimera/wiki/getting-started-with-chimera-commands) for a full description and getting started respectively.
+Please view [Chimera Commands](https://github.com/Pante/Chimera/wiki/commands) and [Using Chimera Commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) for a full description and getting started respectively.
 
 The `master` branch is bleeding edge and where unreleased changes are staged. Please view the `stable` branch for the latest supported/sane release.
 
