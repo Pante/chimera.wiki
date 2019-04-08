@@ -76,7 +76,51 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
 
 ***
 #### Registering the command
-Registered commands are not immediately available if registered after `YourPlugin.onLoad()` and `YourPlugin.onEnable()`. In such cases,`Dispatcher.update()` must be manually called.
+After creating a command, its arguments and attaching behaviour to it, the command must be registered to the dispatcher.
+
+Registered commands are not immediately available if registered after `YourPlugin.onLoad()` and `YourPlugin.onEnable()`. In such cases, `Dispatcher.update()` must be manually called.
+
+```Java
+dispatcher.getRoot().addChild(tell);
+dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
+```
 
 ***
 #### Putting everything together
+After finishing this guide, the `tell` command should look something like this. Happy developing!
+
+```Java
+import com.karuslabs.commons.command.Dispatcher;
+import com.karuslabs.commons.command.Executable;
+import com.karuslabs.commons.command.tree.nodes.Literal;
+import com.karuslabs.commons.command.tree.nodes.Argument;
+import com.karuslabs.commons.command.types.PlayersType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+
+Dispatcher dispatcher = Dispatcher.of(yourPlugin);
+        
+
+Literal<CommandSender> tell = Literal.of("tell").alias("t")
+                                     .executes(context -> context.getSource().sendMessage("Hello darkness my old friend"))
+                                     .then(message); 
+                                     .build();
+
+                                     
+Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType()); // Inbuilt players type provided by Chimera
+
+Argument.Builder<CommandSender, String> message = Argument.of("message", StringArgumentType.string()) // Inbuilt string type provided by Mojang
+                                                          .executes(context -> { 
+                                                              CommandSender sender = context.getSource();
+                                                              List<Player> recipents = context.getArgument("players", List.class);
+                                                              String entered = context.getArgument("message", String.class);   
+                                                              
+                                                              recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
+                                                           })
+                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\""));
+        
+Argument<CommandSender, List<Player>> arguments = players.then(message).build();
+
+
+dispatcher.getRoot().addChild(tell);
+dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
+```
