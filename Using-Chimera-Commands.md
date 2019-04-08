@@ -87,7 +87,7 @@ dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad()
 
 ***
 #### Putting everything together
-After finishing this guide, the `tell` command should look something like this. Happy developing!
+After finishing this guide, the `tell` command should look something like this.
 
 ```Java
 import com.karuslabs.commons.command.Dispatcher;
