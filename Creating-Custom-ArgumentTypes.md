@@ -164,3 +164,6 @@ import com.karuslabs.commons.command.tree.nodes.Argument;
 
 Argument<CommandSender, Integer> rank = Argument.of("rank", new RankType()).build();
 ```
+
+#### Further Reference
+* Javadocs for [Chimera](https://repo.karuslabs.com/repository/chimera/4.0.0-SNAPSHOT/commons/apidocs/index.html) and [Brigadier](https://repo.karuslabs.com/repository/brigadier/).
