@@ -8,7 +8,7 @@ A `Literal` can be built using a builder created using either `Literal.of(name)`
 import com.karuslabs.commons.command.tree.nodes.Literal;
 
 Literal<CommandSender> tell = Literal.of("tell").alias("t")
-                                     .then(arguments); // covered in the next section
+                                     .then(arguments) // covered in the next section
                                      .build();
 ```
 
@@ -50,7 +50,7 @@ import com.karuslabs.commons.command.Executable;
 
 Literal<CommandSender> tell = Literal.of("tell").alias("t")
                                      .executes(context -> context.getSource().sendMessage("Hello darkness my old friend")) // <-- Add this
-                                     .then(message); 
+                                     .then(message)
                                      .build();
 
 Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType());
@@ -93,7 +93,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 
 Literal<CommandSender> tell = Literal.of("tell").alias("t")
                                      .executes(context -> context.getSource().sendMessage("Hello darkness my old friend"))
-                                     .then(message); 
+                                     .then(message)
                                      .build();
 
                                      
