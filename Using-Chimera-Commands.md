@@ -119,4 +119,4 @@ dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad()
 ***
 #### Further Reference
 * Javadocs for [Chimera](https://repo.karuslabs.com/repository/chimera/4.0.0-SNAPSHOT/commons/apidocs/index.html) and [Brigadier](https://repo.karuslabs.com/repository/brigadier/).
-* [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-argument-types).
+* [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
