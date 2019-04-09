@@ -103,6 +103,7 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
                                                           .suggests((context, builder) -> builder.suggest("\"Hello World!\""));
         
 Argument<CommandSender, List<Player>> arguments = players.then(message).build();
+
 Literal<CommandSender> tell = Literal.of("tell").alias("t")
                                      .executes(context -> context.getSource().sendMessage("Hello darkness my old friend"))
                                      .then(arguments)
