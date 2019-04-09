@@ -90,13 +90,7 @@ import com.karuslabs.commons.command.tree.nodes.Literal;
 import com.karuslabs.commons.command.tree.nodes.Argument;
 import com.karuslabs.commons.command.types.PlayersType;
 import com.mojang.brigadier.arguments.StringArgumentType;        
-
-Literal<CommandSender> tell = Literal.of("tell").alias("t")
-                                     .executes(context -> context.getSource().sendMessage("Hello darkness my old friend"))
-                                     .then(message)
-                                     .build();
-
-                                     
+            
 Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType()); // Inbuilt players type provided by Chimera
 Argument.Builder<CommandSender, String> message = Argument.of("message", StringArgumentType.string()) // Inbuilt string type provided by Mojang
                                                           .executes(context -> { 
@@ -109,7 +103,10 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
                                                           .suggests((context, builder) -> builder.suggest("\"Hello World!\""));
         
 Argument<CommandSender, List<Player>> arguments = players.then(message).build();
-
+Literal<CommandSender> tell = Literal.of("tell").alias("t")
+                                     .executes(context -> context.getSource().sendMessage("Hello darkness my old friend"))
+                                     .then(arguments)
+                                     .build();
 
 Dispatcher dispatcher = Dispatcher.of(yourPlugin);
 dispatcher.getRoot().addChild(tell);
