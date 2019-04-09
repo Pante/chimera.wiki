@@ -100,3 +100,67 @@ public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> cont
     return builder.buildFuture();
 }
 ```
+
+***
+#### Putting Everything Together
+After finishing this guide, `RankType` should look something like this:
+```Java
+import com.karuslabs.commons.command.types.WordType;
+import com.karuslabs.commons.util.collections.Trie;
+import com.mojang.brigadier.LiteralMessage;
+
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+import java.util.Set;
+
+import java.util.concurrent.CompletableFuture;
+
+
+public class RankType implements WordType<Integer> {
+    
+    private static final DynamicCommandExceptionType EXCEPTION = new DynamicCommandExceptionType(name -> new LiteralMessage("Unknown name: " + name));
+    
+    private Trie<Integer> ranks = new Trie<>();
+    
+    public RankType() {
+        // Stub population
+        ranks.put("Bob", 1); ranks.put("Bobby", 2); ranks.put("Ruth", 3); 
+    }
+    
+    
+    @Override
+    public Integer parse(StringReader reader) throws CommandSyntaxException {
+        String name = reader.getRemaining();
+        Integer rank = ranks.get(name);
+        if (rank == null) {
+            throw EXCEPTION.createWithContext(reader, name);
+        }
+        
+        return rank;
+    }
+    
+    @Override
+    public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
+        String incomplete = builder.getRemaining();
+        Set<String> matches = ranks.prefixedKeys(incomplete);
+        for (var match : matches) {
+            builder.suggest(match);
+        }
+        
+        return builder.buildFuture();
+    }
+    
+}
+```
+<br>
+
+To use the custom type, we must apply it on an `Argument`
+```Java
+import com.karuslabs.commons.command.tree.nodes.Argument;
+
+Argument<CommandSender, Integer> rank = Argument.of("rank", new RankType()).build();
+```
