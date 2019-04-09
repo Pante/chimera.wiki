@@ -1,11 +1,11 @@
 #### Existing `ArgumentType`s & Limitations
-Before creating a custom `ArgumentType`, check if the type is available in either [Chimera](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/types/package-summary.html) or [Brigadier](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/arguments/package-summary.html).
+Before creating a custom `ArgumentType`, check if the type is available in either [Chimera](https://repo.karuslabs.com/repository/chimera/4.0.1/commons/apidocs/com/karuslabs/commons/command/types/package-summary.html) or [Brigadier](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/arguments/package-summary.html).
 
 A custom `ArgumentType` can suggest completions and parse a string into a type. Due to how the client processes `ArgumentType`s, injecting a custom `ArgumentType` that is not native to NMS and Brigadier will cause the client to disconnect. Hence, a custom type  must be mapped to a native type that is recognizable by the client. However, this limits the potential of custom types.
 
 ***
 #### The `Type<T>` Interface
-`Type<T>` is a Chimera exclusive subinterface of `ArgumentType`. Custom types that implement `Type<T>` will be automatically mapped to the native type returned by [`Type.mapped()`](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/types/Type.html#mapped()). 
+`Type<T>` is a Chimera exclusive subinterface of `ArgumentType`. Custom types that implement `Type<T>` will be automatically mapped to the native type returned by [`Type.mapped()`](https://repo.karuslabs.com/repository/chimera/4.0.1/commons/apidocs/com/karuslabs/commons/command/types/Type.html#mapped()). 
 
 For convenience, `Type<T>`s that map to commonly used native types are provided:
 
@@ -16,13 +16,13 @@ For convenience, `Type<T>`s that map to commonly used native types are provided:
 | `StringType`      | `StringArgumentType` | An optionally quotable string   |
 | `WordType`        | `StringArgumentType` | A single word with no spaces    |
 
-_[Full list of custom types](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/com/karuslabs/commons/command/types/package-summary.html)_ &nbsp; _[Full list of native Brigadier types](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/arguments/package-summary.html)_
+_[Full list of custom types](https://repo.karuslabs.com/repository/chimera/4.0.1/commons/apidocs/com/karuslabs/commons/command/types/package-summary.html)_ &nbsp; _[Full list of native Brigadier types](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/arguments/package-summary.html)_
 
 ***
 #### Creating a Custom `ArgumentType`
 In this example we will create a custom type that parses a player's name to a associated rank. For brevity, we pretend that the player's name is already mapped to a rank.
 
-We implement `WordType` since a player's name cannot contain spaces. A [trie](https://en.wikipedia.org/wiki/Trie) is used to improve look-up performance when listing suggestions later. Chimera provides the [trie implementation](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/com/karuslabs/commons/util/collections/Trie.html) that we use.
+We implement `WordType` since a player's name cannot contain spaces. A [trie](https://en.wikipedia.org/wiki/Trie) is used to improve look-up performance when listing suggestions later. Chimera provides the [trie implementation](https://repo.karuslabs.com/repository/chimera/4.0.1/commons/apidocs/com/karuslabs/commons/util/collections/Trie.html) that we use.
 
 ```Java
 import com.karuslabs.commons.command.types.WordType;
@@ -167,4 +167,4 @@ Argument<CommandSender, Integer> rank = Argument.of("rank", new RankType()).buil
 
 ***
 #### Further Reference
-* Javadocs for [Chimera](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/index.html) and [Brigadier](https://repo.karuslabs.com/repository/brigadier/).
+* Javadocs for [Chimera](https://repo.karuslabs.com/repository/chimera/4.0.1/commons/apidocs/index.html) and [Brigadier](https://repo.karuslabs.com/repository/brigadier/).
