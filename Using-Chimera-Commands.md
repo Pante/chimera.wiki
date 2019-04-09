@@ -1,12 +1,3 @@
-#### Getting a Dispatcher
-A `Dispatcher` is the entry point of the command framework that is used to register commands.
-```Java
-import com.karuslabs.commons.command.Dispatcher;
-
-Dispatcher dispatcher = Dispatcher.of(yourPlugin);
-```
-
-***
 #### Creating a Command
 A command can be either a `Literal` (recommended) or `LiteralCommandNode`. Both represent a literal command that can contain any number of subcommands and arguments. For brevity sake, only `Literal` is used in the example below.
 
@@ -76,11 +67,14 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
 
 ***
 #### Registering the command
-After creating a command, its arguments and attaching behaviour to it, the command must be registered to the dispatcher.
+After creating a command, its arguments and attaching behaviour to it, the command must be registered to a `Dispatcher`. A `Dispatcher` is the entry point of the framework to which commands are registered.
 
 Registered commands are not immediately available if registered after `YourPlugin.onLoad()` and `YourPlugin.onEnable()`. In such cases, `Dispatcher.update()` must be manually called.
 
 ```Java
+import com.karuslabs.commons.command.Dispatcher;
+
+Dispatcher dispatcher = Dispatcher.of(yourPlugin);
 dispatcher.getRoot().addChild(tell);
 dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
 ```
@@ -95,10 +89,7 @@ import com.karuslabs.commons.command.Executable;
 import com.karuslabs.commons.command.tree.nodes.Literal;
 import com.karuslabs.commons.command.tree.nodes.Argument;
 import com.karuslabs.commons.command.types.PlayersType;
-import com.mojang.brigadier.arguments.StringArgumentType;
-
-Dispatcher dispatcher = Dispatcher.of(yourPlugin);
-        
+import com.mojang.brigadier.arguments.StringArgumentType;        
 
 Literal<CommandSender> tell = Literal.of("tell").alias("t")
                                      .executes(context -> context.getSource().sendMessage("Hello darkness my old friend"))
@@ -107,7 +98,6 @@ Literal<CommandSender> tell = Literal.of("tell").alias("t")
 
                                      
 Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType()); // Inbuilt players type provided by Chimera
-
 Argument.Builder<CommandSender, String> message = Argument.of("message", StringArgumentType.string()) // Inbuilt string type provided by Mojang
                                                           .executes(context -> { 
                                                               CommandSender sender = context.getSource();
@@ -121,6 +111,12 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
 Argument<CommandSender, List<Player>> arguments = players.then(message).build();
 
 
+Dispatcher dispatcher = Dispatcher.of(yourPlugin);
 dispatcher.getRoot().addChild(tell);
 dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
 ```
+
+***
+#### Further Reference
+* Javadocs for [Chimera](https://repo.karuslabs.com/repository/chimera/4.0.0-SNAPSHOT/commons/apidocs/index.html) and [Brigadier](https://repo.karuslabs.com/repository/brigadier/).
+* [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-argument-types).
