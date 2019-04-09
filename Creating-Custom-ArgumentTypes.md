@@ -87,7 +87,7 @@ public Integer parse(StringReader reader) throws CommandSyntaxException {
 
 ***
 #### Listing Suggestions
-The `RankType.parse(CommandContext<S>, SuggestionsBuilder)` implementation trivial. We search `ranks` for names that start with the given remaining input and suggest the names that start with it.
+The `RankType.parse(CommandContext<S>, SuggestionsBuilder)` implementation is also trivial. We search `ranks` for names that start with the given remaining input and suggest the names that start with it.
 ```Java
 @Override
 public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
