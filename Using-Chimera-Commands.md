@@ -30,7 +30,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType()); // Inbuilt players type provided by Chimera
 
 Argument.Builder<CommandSender, String> message = Argument.of("message", StringArgumentType.string()) // Inbuilt string type provided by Mojang
-                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\""));
+                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\"").buildFuture());
         
 Argument<CommandSender, List<Player>> arguments = players.then(message).build(); // Chains player and message
 ```
@@ -62,7 +62,7 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
                                                               
                                                               recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
                                                            })
-                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\""));
+                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\"").buildFuture());
 ```
 
 ***
@@ -100,7 +100,7 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
                                                               
                                                               recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
                                                            })
-                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\""));
+                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\"").buildFuture());
         
 Argument<CommandSender, List<Player>> arguments = players.then(message).build();
 
