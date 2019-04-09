@@ -98,7 +98,7 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
                                                               List<Player> recipents = context.getArgument("players", List.class);
                                                               String entered = context.getArgument("message", String.class);   
                                                               
-                                                              recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
+                                                              recipents.forEach(p -> p.sendMessage(sender.getName() + " says: " + entered));
                                                            })
                                                           .suggests((context, builder) -> builder.suggest("\"Hello World!\"").buildFuture());
         
