@@ -66,7 +66,7 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
 ```
 
 ***
-#### Registering the command
+#### Registering the Command
 After creating a command, its arguments and attaching behaviour to it, the command must be registered to a `Dispatcher`. A `Dispatcher` is the entry point of the framework to which commands are registered.
 
 Registered commands are not immediately available if registered after `YourPlugin.onLoad()` and `YourPlugin.onEnable()`. In such cases, `Dispatcher.update()` must be manually called.
@@ -80,7 +80,7 @@ dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad()
 ```
 
 ***
-#### Putting everything together
+#### Putting Everything Together
 After finishing this guide, the `tell` command should look something like this.
 
 ```Java
