@@ -35,12 +35,14 @@ dispatcher.getRoot().addChild(tell);
 dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
 ```
 
+***
 ### 3D Tracer Command
 ![3D Coordiantes Selector](https://thumbs.gfycat.com/DeliriousGlisteningFly-size_restricted.gif)
 ```Java
 var tracer = Literal.of("tracer").then(Argument.of("location", new Position3DType()));
 ```
 
+***
 ### Hoverable Suggestions
 ![The meaning of life](https://thumbs.gfycat.com/VapidNastyAustraliansilkyterrier-size_restricted.gif)
 ```Java
@@ -48,6 +50,7 @@ var meaning = Literal.of("meaning_of_life").then(Argument.of("?", IntegerArgumen
                                                          .suggests((context, builder) -> builder.suggest(42, new LiteralMessage("The answer to life the universe and everything")).buildFuture()));
 ```
 
+***
 ### Clientside Suggestions
 ![Clientside suggestions](https://thumbs.gfycat.com/AlertUntriedIsabellinewheatear-size_restricted.gif)
 ```Java
