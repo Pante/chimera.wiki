@@ -1,0 +1,3 @@
+**Q: Why does the project require Java 11 and above?**
+
+Chimera uses the [`VarHandle`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/VarHandle.html) API that was introduced in Java 9 to modify inaccessible fields in Brigadier classes. This is what made optional arguments and the like possible. The `VarHandle` API was favoured over standard reflection due to its significantly better performance.
