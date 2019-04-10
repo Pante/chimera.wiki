@@ -56,3 +56,10 @@ var meaning = Literal.of("meaning_of_life").then(Argument.of("?", IntegerArgumen
 ```Java
 var clientside = Literal.of("clientside").then(Argument.of("entities", StringArgumentType.word()).suggests(ClientsideProvider.ENTITIES));
 ```
+
+***
+### Further Reference
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/index.html)
+* [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/)
+* [Getting Started](https://github.com/Pante/Chimera/wiki/using-chimera-commands)
+* [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes)
