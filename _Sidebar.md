@@ -6,7 +6,7 @@
     <ul>
       <li><a href = "https://github.com/Pante/Karus-Commons/wiki/using-chimera-commands">Getting Started</a>
       <li><a href = "https://github.com/Pante/Karus-Commons/wiki/creating-custom-argumenttypes">Custom ArgumentTypes</a>
-      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/cookbook">Cook Book</a>
+      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/cookbook">Cookbook</a>
     </ul>
   </ul>
   <li><a href = "https://github.com/Pante/Karus-Commons/wiki/faq">FAQ</a>
