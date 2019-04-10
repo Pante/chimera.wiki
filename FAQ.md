@@ -15,5 +15,5 @@ Early developmental builds of Chimera did contain support for caching suggestion
 
 Primarily was the frequency at which the server was asked to provide suggestions and the resultant cache being both bloated and stale. It further raised an issue with the cache preventing the proper cleaning-up of objects such as `Player`. 
 
-In the end, we felt it to be more hassle than worth and that it can be better implemented in 3rd party custom types better if really necessary.
+In the end, we felt it to be more hassle than worth and that it can be better implemented in 3rd-party custom types better if really necessary.
 
