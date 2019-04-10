@@ -12,7 +12,7 @@ The `master` branch is bleeding edge and where unreleased changes are staged. Pl
 ***
 #### Maven
 
-The Chimera project requires **Java 11+** and is hosted at [Karus Lab's repository](https://repo.karuslabs.com/#browse/browse).
+The Chimera project requires **Java 11+** and is hosted at [Karus Lab's repository](https://repo.karuslabs.com/#browse/browse). [Why Java 11?](https://github.com/Pante/Chimera/wiki/faq#why-does-the-project-require-java-11-and-above)
 ```XML
 <!-- Stable Builds -->
 <repository>
