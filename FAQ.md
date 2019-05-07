@@ -6,7 +6,7 @@ Local type inference, i.e. `var` that was introduced in Java 10 is also used ext
 
 It is true that we can lower the requirement to Java 10, or even Java 9 if we remove the sweet `var` syntax sugar. However, both versions do not have LTS and are no longer supported. Thereby, the decision was made for Java 11 which has LTS, to be the minimum required version.
 
-We fully understand that most servers and plugins are still running on Java 8; that most developers cannot/will not use the library. But regardless, we stand by our decision. If anything else, we hope this would encourage developers to explore Java 11 and eventually push for servers to adopt newer versions of Java.
+We fully understand that most servers and plugins are still running on Java 8; that most developers cannot/will not use the library. But regardless, we stand by our decision. If anything, we hope that this would encourage developers to explore Java 11 and eventually push for servers to adopt newer versions of Java.
 
 ***
 #### Why does Chimera Commands not have a caching mechanism?
