@@ -93,3 +93,76 @@ public class TellCommand {
     
 }
 ```
+
+***
+#### Registering the command
+A `CommandNode` can be created from `TellCommand` using [`Commands.from(Object, String)`](https://repo.karuslabs.com/repository/chimera/4.1.0/commons/apidocs/com/karuslabs/commons/command/Commands.html#from(java.lang.Object,java.lang.String)). After which it can be registered to a `Dispatcher`.
+
+Alternatively, `TellCommand` can be appended to a `Literal` via [`Literal.Builder.then(Object, String)`](https://repo.karuslabs.com/repository/chimera/4.1.0/commons/apidocs/com/karuslabs/commons/command/tree/nodes/Literal.Builder.html#then(java.lang.Object,java.lang.String)).
+
+```Java
+import com.karuslabs.commons.command.Commands;
+
+CommandNode<CommandSender> tell = Commands.from(new TellCommand(), "tell");
+
+Dispatcher dispatcher = Dispatcher.of(yourPlugin);
+dispatcher.getRoot().addChild(tell);
+dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
+```
+
+***
+#### Putting Everything Together
+After finishing this guide, `TellCommand` should look something like this.
+
+```Java
+import com.karuslabs.commons.command.Commands;
+import com.karuslabs.commons.command.DefaultableContext;
+import com.karuslabs.commons.command.Dispatcher;
+import com.karuslabs.commons.command.annotations.Argument;
+import com.karuslabs.commons.command.annotations.Bind;
+import com.karuslabs.commons.command.annotations.Literal;
+import com.karuslabs.commons.command.types.PlayersType;
+
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+
+
+@Argument(namespace = {"tell", "players"})
+public class TellCommand {
+    
+    @Bind PlayersType players = new PlayersType();
+    @Bind ArgumentType<String> string = StringArgumentType.string();
+    @Bind("something") SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
+    
+    
+    @Literal(namespace = {"tell"}, aliases = "t")
+    public void tell(DefaultableContext<CommandSender> context) {
+        context.getSource().sendMessage("Hello darkness my old friend");
+    }
+    
+    
+    @Argument(namespace = {"tell", "players", "message"}, type = "string", suggestions = "something")
+    public void send(DefaultableContext<CommandSender> context) {
+        CommandSender sender = context.getSource();
+        List<Player> recipents = context.getArgument("players", List.class);
+        String entered = context.getArgument("message", String.class);
+        
+        recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
+    }
+    
+}
+
+CommandNode<CommandSender> tell = Commands.from(new TellCommand(), "tell");
+
+Dispatcher dispatcher = Dispatcher.of(yourPlugin);
+dispatcher.getRoot().addChild(tell);
+dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called. 
+```
+
+***
+#### Further Reference
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/index.html)
+* [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/)
+* [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
+* [Cookbook](https://github.com/Pante/Karus-Commons/wiki/cookbook)
