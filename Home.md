@@ -31,24 +31,24 @@ The Chimera project requires **Java 11+** and is hosted at [Karus Lab's reposito
 ##### Annotations - Contains useful, general purpose annotations
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/)
-[![javadoc](https://img.shields.io/badge/javadoc-4.0.1-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.0.1/commons/apidocs/index.html)
+[![javadoc](https://img.shields.io/badge/javadoc-4.1.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.1.0/commons/apidocs/index.html)
 ```XML
 <dependency>
     <groupId>com.karuslabs</groupId>
     <artifactId>annotations</artifactId>
-    <version>4.0.1</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
 ##### Chimera - Contains the command framework and other common utilities for Spigot plugin development
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/)
-[![javadoc](https://img.shields.io/badge/javadoc-4.0.1-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.0.1/commons/apidocs/index.html)<br>
+[![javadoc](https://img.shields.io/badge/javadoc-4.1.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.1.0/commons/apidocs/index.html)<br>
 ```XML
 <dependency>
     <groupId>com.karuslabs</groupId>
       <artifactId>commons</artifactId>
-    <version>4.0.1</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
