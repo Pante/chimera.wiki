@@ -160,6 +160,13 @@ dispatcher.getRoot().addChild(tell);
 dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called. 
 ```
 
+<br>
+
+Testing the `tell` command in-game will yield the following.
+
+![Partial Command Execution](https://thumbs.gfycat.com/EverlastingFearlessKingfisher-size_restricted.gif)
+
+![Full Command Execution](https://thumbs.gfycat.com/BlueDetailedKronosaurus-size_restricted.gif)
 ***
 #### Further Reference
 * [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/index.html)
