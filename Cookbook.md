@@ -63,3 +63,4 @@ var clientside = Literal.of("clientside").then(Argument.of("entities", StringArg
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/)
 * [Getting Started](https://github.com/Pante/Chimera/wiki/using-chimera-commands)
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes)
+* [Creating commands using annotations](https://github.com/Pante/chimera/wiki/creating-commands-using-annotations)
