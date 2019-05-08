@@ -169,5 +169,5 @@ Argument<CommandSender, Integer> rank = Argument.of("rank", new RankType()).buil
 #### Further Reference
 * [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/)
-* [Declaring commands using annotations](https://github.com/Pante/chimera/wiki/creating-commands-using-annotations)
+* [Creating commands using annotations](https://github.com/Pante/chimera/wiki/creating-commands-using-annotations)
 * [Cookbook](https://github.com/Pante/chimera/wiki/cookbook)
