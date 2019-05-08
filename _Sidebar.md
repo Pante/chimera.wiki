@@ -6,7 +6,7 @@
     <ul>
       <li><a href = "https://github.com/Pante/Karus-Commons/wiki/using-chimera-commands">Getting Started</a>
       <li><a href = "https://github.com/Pante/Karus-Commons/wiki/creating-custom-argumenttypes">Custom ArgumentTypes</a>
-      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/declaring-commands-using-annotations">Command Annoations</a>
+      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/creating-commands-using-annotations">Command Annoations</a>
       <li><a href = "https://github.com/Pante/Karus-Commons/wiki/cookbook">Cookbook</a>
     </ul>
   </ul>
