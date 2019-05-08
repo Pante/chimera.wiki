@@ -19,7 +19,7 @@ A `Literal` can be created from a `@Literal` annotation on either `TellCommand` 
 
 An annotated method's must not be private or static. In addition, its signature must match either [`Command.run(CommandContext)`](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/Command.html#run(com.mojang.brigadier.context.CommandContext)) or [`Executable.execute(DefaultableContext)`](https://repo.karuslabs.com/repository/chimera/4.1.0/commons/apidocs/com/karuslabs/commons/command/Executable.html#execute(com.karuslabs.commons.command.DefaultableContext)).
 
-A `namespace` is the path to a command. A command with `namespace = {"foo", "bar"}` will be executed if `/foo bar` is entered. A class may not contain empty or duplicate `namespace`s.
+A `namespace` is the path to a command, `namespace = {"foo", "bar"}` is equivalent to `/foo bar`. In addition, a `Literal` will be implicitly created for each name in a `namespace` that has not been explicitly declared. A class may not contain empty or duplicate `namespace`s.
 
 ```Java
 import com.karuslabs.commons.command.DefaultableContext;
@@ -34,5 +34,8 @@ public class TellCommand {
     
 }
 ```
+
+***
+### Creating an `Argument`
 
 
