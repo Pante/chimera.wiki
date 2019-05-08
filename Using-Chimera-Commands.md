@@ -16,7 +16,7 @@ Literal<CommandSender> tell = Literal.of("tell").alias("t")
 #### Creating an Argument
 An argument can be either an `Argument` (recommended) or `ArgumentCommandNode`. Both represent a variable argument that can be parsed into a type based on its `ArgumentType`. 
 
-`Argument` is a Chimera exclusive `ArgumentCommandNode` subclass that supports aliases, optional children and modification of otherwise non-modifiable fields.
+`Argument` is a Chimera exclusive `ArgumentCommandNode` subclass that supports optional children and modification of otherwise non-modifiable fields.
 
 An `Argument` can be built using a builder created using either `Argument.of(name, type)` or the more verbose `Argument.<CommandSender>builder(name, type)`.
 
