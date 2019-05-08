@@ -169,7 +169,7 @@ Testing the `tell` command in-game will yield the following.
 ![Full Command Execution](https://thumbs.gfycat.com/BlueDetailedKronosaurus-size_restricted.gif)
 ***
 #### Further Reference
-* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.0.1-SNAPSHOT/commons/apidocs/index.html)
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.1.0/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/)
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
 * [Cookbook](https://github.com/Pante/chimera/wiki/cookbook)
