@@ -37,9 +37,9 @@ public class TellCommand {
 
 ***
 #### Creating an `Argument`
-An `Argument` can be created from an `@Argument` annotation. `@Argument` annotations follow the same conventions as `@Literal` annotations mentioned in the previous section.
+An `Argument` can be created from an `@Argument` annotation. `@Argument` annotations follow the same conventions as `@Literal` annotations mentioned in the [previous section](https://github.com/Pante/Chimera/wiki/Declaring-Commands-Using-Annotations#creating-a-literal).
 
-In addition, an `@Argument` annotation contains two optional `type` and `suggestions` fields. Each field must be bound to an `ArgumentType` and `SuggestionProvider` annotated with `@Bind` respectively. The last name in the `namespace` of an `@Argument` is used if `type` is empty. No `SuggestionProvider` is bound if `suggestions` is empty. More information on binding fields is provided in the next section.
+In addition, an `@Argument` annotation contains two optional `type` and `suggestions` fields. Each field must be bound to an `ArgumentType` and `SuggestionProvider` annotated with `@Bind` respectively. The last name in the `namespace` of an `@Argument` is used if `type` is empty. No `SuggestionProvider` is bound if `suggestions` is empty. More information on binding fields is provided in the [next section](https://github.com/Pante/Chimera/wiki/Declaring-Commands-Using-Annotations#binding-fields).
 
 ```Java
 import com.karuslabs.commons.command.DefaultableContext;
@@ -49,6 +49,40 @@ import com.karuslabs.commons.command.annotations.Literal;
 public class TellCommand {
     
     @Argument(namespace = {"tell", "players", "message"}, type = "string", suggestions = "suggestions")
+    public void send(DefaultableContext<CommandSender> context) {
+        CommandSender sender = context.getSource();
+        List<Player> recipents = context.getArgument("players", List.class);
+        String entered = context.getArgument("message", String.class);
+        
+        recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
+    }
+    
+}
+```
+
+***
+#### Binding Fields
+Fields annotated with `@Bind` can be bound to an `Argument`. They must be either `ArgumentType`s or `SuggestionProvider`s. A `@Bind` annotation contains an optional `name` to which the annotated field is bound. If `name` is empty, the annotated field's name is used instead.
+
+```Java
+import com.karuslabs.commons.command.DefaultableContext;
+import com.karuslabs.commons.command.annotations.Argument;
+import com.karuslabs.commons.command.annotations.Bind;
+import com.karuslabs.commons.command.types.PlayersType;
+
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+
+@Argument(namespace = {"tell", "players"})
+public class TellCommand {
+    
+    @Bind PlayersType players = new PlayersType();
+    @Bind ArgumentType<String> string = StringArgumentType.string();
+    @Bind("something") SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
+    
+
+    @Argument(namespace = {"tell", "players", "message"}, type = "string", suggestions = "something")
     public void send(DefaultableContext<CommandSender> context) {
         CommandSender sender = context.getSource();
         List<Player> recipents = context.getArgument("players", List.class);
