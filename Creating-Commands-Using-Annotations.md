@@ -148,7 +148,7 @@ public class TellCommand {
         List<Player> recipents = context.getArgument("players", List.class);
         String entered = context.getArgument("message", String.class);
         
-        recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
+        recipents.forEach(p -> p.sendMessage(sender.getName() + " says: " + entered));
     }
     
 }
