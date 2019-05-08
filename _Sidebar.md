@@ -1,14 +1,14 @@
 <ul>
-  <li><a href = "https://github.com/Pante/Karus-Commons/wiki">Home</a>
+  <li><a href = "https://github.com/Pante/Chimera/wiki">Home</a>
   <li>Commons
   <ul>
-    <li><a href = "https://github.com/Pante/Karus-Commons/wiki/commands">Commands</a>
+    <li><a href = "https://github.com/Pante/Chimera/wiki/commands">Commands</a>
     <ul>
-      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/using-chimera-commands">Getting Started</a>
-      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/creating-custom-argumenttypes">Custom ArgumentTypes</a>
-      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/creating-commands-using-annotations">Command Annoations</a>
-      <li><a href = "https://github.com/Pante/Karus-Commons/wiki/cookbook">Cookbook</a>
+      <li><a href = "https://github.com/Pante/Chimera/wiki/using-chimera-commands">Getting Started</a>
+      <li><a href = "https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes">Custom ArgumentTypes</a>
+      <li><a href = "https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations">Command Annoations</a>
+      <li><a href = "https://github.com/Pante/Chimera/wiki/cookbook">Cookbook</a>
     </ul>
   </ul>
-  <li><a href = "https://github.com/Pante/Karus-Commons/wiki/faq">FAQ</a>
+  <li><a href = "https://github.com/Pante/Chimera/wiki/faq">FAQ</a>
 </ul>
