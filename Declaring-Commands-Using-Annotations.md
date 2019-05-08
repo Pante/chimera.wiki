@@ -39,4 +39,23 @@ public class TellCommand {
 #### Creating an `Argument`
 An `Argument` can be created from an `@Argument` annotation. `@Argument` annotations follow the same conventions as `@Literal` annotations mentioned in the previous section.
 
-In addition, an `@Argument` annotation contains two optional `type` and `suggestions` fields. Each field must be bound to an `ArgumentType` and `SuggestionProvider` annotated with `@Bind` respectively. The last name in the `namespace` of an `@Argument` is used if `type` is empty. No `SuggestionProvider` is bound if `suggestions` is empty. More information on binding fields is provided in the next section. 
+In addition, an `@Argument` annotation contains two optional `type` and `suggestions` fields. Each field must be bound to an `ArgumentType` and `SuggestionProvider` annotated with `@Bind` respectively. The last name in the `namespace` of an `@Argument` is used if `type` is empty. No `SuggestionProvider` is bound if `suggestions` is empty. More information on binding fields is provided in the next section.
+
+```Java
+import com.karuslabs.commons.command.DefaultableContext;
+import com.karuslabs.commons.command.annotations.Literal;
+
+@Argument(namespace = {"tell", "players"})
+public class TellCommand {
+    
+    @Argument(namespace = {"tell", "players", "message"}, type = "string", suggestions = "suggestions")
+    public void send(DefaultableContext<CommandSender> context) {
+        CommandSender sender = context.getSource();
+        List<Player> recipents = context.getArgument("players", List.class);
+        String entered = context.getArgument("message", String.class);
+        
+        recipents.forEach(p -> p.sendMessage(sender + " says: " + entered));
+    }
+    
+}
+```
