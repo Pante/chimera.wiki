@@ -123,7 +123,7 @@ Testing the `tell` command in-game will yield the following.
 
 ***
 #### Further Reference
-* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.1.0/commons/apidocs/index.html)
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.2.0/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/).
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
 * [Creating commands using annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations)
