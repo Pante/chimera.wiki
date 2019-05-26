@@ -37,7 +37,7 @@ public class TellCommand {
 
 ***
 #### Creating an `Argument`
-An `Argument` can be created from an `@Argument` annotation. `@Argument` annotations follow the same conventions as `@Literal` annotations mentioned in the [previous section](https://github.com/Pante/Chimera/wiki/Declaring-Commands-Using-Annotations#creating-a-literal).
+An `Argument` can be created from an `@Argument` annotation. `@Argument` annotations follow the same conventions as `@Literal` annotations mentioned in the [previous section](https://github.com/Pante/Chimera/wiki/Creating-Commands-Using-Annotations#creating-a-literal).
 
 In addition, an `@Argument` annotation contains two optional `type` and `suggestions` fields. Each field must be bound to an `ArgumentType` and `SuggestionProvider` annotated with `@Bind` respectively. The last name in the `namespace` of an `@Argument` is used if `type` is empty. No `SuggestionProvider` is bound if `suggestions` is empty. More information on binding fields is provided in the [next section](https://github.com/Pante/Chimera/wiki/Declaring-Commands-Using-Annotations#binding-fields).
 
