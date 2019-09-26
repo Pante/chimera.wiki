@@ -77,9 +77,9 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 @Argument(namespace = {"tell", "players"})
 public class TellCommand {
     
-    @Bind PlayersType players = new PlayersType();
-    @Bind ArgumentType<String> string = StringArgumentType.string();
-    @Bind("something") SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
+    @Bind PlayersType players = new PlayersType(); // Binds this type to argument declared on this class
+    @Bind ArgumentType<String> string = StringArgumentType.string(); // Binds this type to the argument declared on the method
+    @Bind("something") SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture(); // Binds this suggestion provider to argument declared on the method
     
 
     @Argument(namespace = {"tell", "players", "message"}, type = "string", suggestions = "something")
