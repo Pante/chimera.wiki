@@ -17,7 +17,7 @@ public class TellCommand {
 #### Creating a `Literal`
 A `Literal` can be created from a `@Literal` annotation on either `TellCommand` or a method in `TellCommand`. A `@Literal` annotation on `TellCommand` will yield a `Literal` with no behaviour. Conversely, a `@Literal` annotation on a method will yield a `Literal` with the method as its behaviour.
 
-An annotated method's must not be private or static. In addition, its signature must match either [`Command.run(CommandContext)`](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/Command.html#run(com.mojang.brigadier.context.CommandContext)) or [`Executable.execute(DefaultableContext)`](https://repo.karuslabs.com/repository/chimera/4.2.0/commons/apidocs/com/karuslabs/commons/command/Executable.html#execute(com.karuslabs.commons.command.DefaultableContext)).
+An annotated method's must not be private or static. In addition, its signature must match either [`Command.run(CommandContext)`](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/Command.html#run(com.mojang.brigadier.context.CommandContext)) or [`Executable.execute(DefaultableContext)`](https://repo.karuslabs.com/repository/chimera/4.3.0/commons/apidocs/com/karuslabs/commons/command/Executable.html#execute(com.karuslabs.commons.command.DefaultableContext)).
 
 A `namespace` is the path to a command, `namespace = {"foo", "bar"}` is equivalent to `/foo bar`. In addition, a `Literal` will be implicitly created for each name in a `namespace` that has not been explicitly declared. A class may not contain empty or duplicate `namespace`s.
 
@@ -96,9 +96,9 @@ public class TellCommand {
 
 ***
 #### Registering the command
-A `CommandNode` can be created from `TellCommand` using [`Commands.from(Object, String)`](https://repo.karuslabs.com/repository/chimera/4.2.0/commons/apidocs/com/karuslabs/commons/command/Commands.html#from(java.lang.Object,java.lang.String)). After which it can be registered to a `Dispatcher`.
+A `CommandNode` can be created from `TellCommand` using [`Commands.from(Object, String)`](https://repo.karuslabs.com/repository/chimera/4.3.0/commons/apidocs/com/karuslabs/commons/command/Commands.html#from(java.lang.Object,java.lang.String)). After which it can be registered to a `Dispatcher`.
 
-Alternatively, `TellCommand` can be appended to a `Literal` via [`Literal.Builder.then(Object, String)`](https://repo.karuslabs.com/repository/chimera/4.2.0/commons/apidocs/com/karuslabs/commons/command/tree/nodes/Literal.Builder.html#then(java.lang.Object,java.lang.String)).
+Alternatively, `TellCommand` can be appended to a `Literal` via [`Literal.Builder.then(Object, String)`](https://repo.karuslabs.com/repository/chimera/4.3.0/commons/apidocs/com/karuslabs/commons/command/tree/nodes/Literal.Builder.html#then(java.lang.Object,java.lang.String)).
 
 ```Java
 import com.karuslabs.commons.command.Commands;
@@ -169,7 +169,7 @@ Testing the `tell` command in-game will yield the following.
 ![Full Command Execution](https://thumbs.gfycat.com/BlueDetailedKronosaurus-size_restricted.gif)
 ***
 #### Further Reference
-* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.2.0/commons/apidocs/index.html)
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.3.0/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/)
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
 * [Cookbook](https://github.com/Pante/chimera/wiki/cookbook)
