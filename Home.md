@@ -7,6 +7,10 @@ Chimera is a repository of open source projects that aims to assist in the devel
 
 Please view [Chimera Commands](https://github.com/Pante/Chimera/wiki/commands) and [Using Chimera Commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) for a full description and getting started.
 
+In addition, Chimera introduced the Scribe Annotations annotation processor in `4.3.0` that generates a `plugin.yml` from annotations at compile-time. Unlike most other generators, scribe performs additional checks to prove the correctness of the generated `plugin.yml`. This ensures that more errors are caught at compile-time rather than at runtime.
+
+Please view [Scribe Annotations](https://github.com/Pante/Chimera/wiki/scribe-annotations) for a full description and getting started.
+
 The `master` branch is bleeding edge and where unreleased changes are staged. Please view the [`stable`](https://github.com/Pante/Chimera/tree/stable) branch for the latest supported/sane release.
 
 ***
