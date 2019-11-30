@@ -40,7 +40,8 @@ Except for `@Plugin`, all other annotations can annotate any type in a plugin. A
 | [`@Command`](https://repo.karuslabs.com/repository/chimera/4.3.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Command.html)         |     ❌     | A permission and its relevant information, i.e. description, default value, children                               | <ul><li>All permissions must be unique</li></ul>                                                                                                                                                                                                                    | <ul> <li>Permission inherits itself</li> <li>Permission or its children does not match `\w+(\.\w+)*(.\*)?`</li> <ul> |
 | [`@Permission`](https://repo.karuslabs.com/repository/chimera/4.3.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Permission.html)   |     ❌     | A command and its relevant information, i.e. aliases, name, description, syntax, permission and permission message | <ul><li>All command aliases and names must be neither empty nor contain whitespaces</li> <li>All command aliases and names must be unique</li> </ul>                                                                                                                | <ul><li>Permission does not match `\w+(\.\w+)*(.\*)?`</li></ul>                                                      |                                                   |
 
-#### Putting Everything Together
+***
+### Putting Everything Together
 Using the annotations in the previous section, the plugin would look like the following:
 
 ```Java
