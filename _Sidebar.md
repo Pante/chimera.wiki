@@ -10,5 +10,10 @@
       <li><a href = "https://github.com/Pante/Chimera/wiki/cookbook">Cookbook</a>
     </ul>
   </ul>
+  <li>Scribe
+    <ul>
+      <li><a href = "https://github.com/Pante/Chimera/wiki/scribe-annotations">Annotations</a>
+    </ul>
+  </li>
   <li><a href = "https://github.com/Pante/Chimera/wiki/faq">FAQ</a>
 </ul>
