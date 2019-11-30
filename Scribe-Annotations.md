@@ -1,4 +1,4 @@
-#### Getting started
+### Getting started
 Scribe is an annotation processor that generates a `plugin.yml` from annotations. For brevity, this guide will include only examples using Maven. To get started, include scribe-annotations as a dependency. Ensure that annotation processing is not disabled via the `-proc:none` flag.
 
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/scribe-annotations/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/scribe-annotations)
@@ -27,7 +27,8 @@ Scribe is an annotation processor that generates a `plugin.yml` from annotations
 </dependencies>
 ```
 
-#### Annotations
+***
+### Annotations
 Except for `@Plugin`, all other annotations can annotate any type in a plugin. Additional checks listed below are also performed to prove the correctness of the generated `plugin.yml`. 
 
 | Annotation                                                                                                                                                | Mandatory | Description                                                                                                        | Constraints                                                                                                                                                                                                                                                         | Warnings                                                                                                             |
@@ -115,7 +116,8 @@ authors:
 - Pante, Karus labs
 ```
 
-#### Unsupported Attributes
+***
+### Unsupported Attributes
 Due to various circumstances, not all attributes are (fully) supported. The most notable would be that children permissions cannot opt-out of inheriting from its parent. During development of Scribe, we struggled to find a use-case that warranted opting-out, hence its omission. Not supporting it led `@Permission` annotations to be more concise. 
 
 The following attributes are also unsupported:
@@ -125,5 +127,6 @@ The following attributes are also unsupported:
 | `author`   | Use the `authors` attribute instead                                                                                          |
 | `database` | [Spigot no longer provides an inbuilt ORM](https://www.spigotmc.org/threads/removal-of-ebean-orm.194144/page-2#post-2029461) |
 
-#### Further Reference
+***
+### Further Reference
 * [Scribe Annotations Javadoc](https://repo.karuslabs.com/repository/chimera/4.3.0/scribe/scribe-annotations/apidocs/index.html)
