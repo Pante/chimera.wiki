@@ -12,7 +12,7 @@
   </ul>
   <li>Scribe
     <ul>
-      <li><a href = "https://github.com/Pante/Chimera/wiki/scribe-annotations">Annotations</a>
+      <li><a href = "https://github.com/Pante/Chimera/wiki/getting-started">Getting Started</a>
     </ul>
   </li>
   <li><a href = "https://github.com/Pante/Chimera/wiki/faq">FAQ</a>
