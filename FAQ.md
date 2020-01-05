@@ -2,7 +2,7 @@
 
 Chimera uses the [`VarHandle`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/VarHandle.html) API that was introduced in Java 9 to modify inaccessible fields in Brigadier classes. This is what made optional arguments and the like possible. The `VarHandle` API was favoured over standard reflection due to its significantly better performance.
 
-Local type inference, i.e. `var` that was introduced in Java 10 is also used extensively in the project. We believe that it improves the legibility and quality of the codebase, hence its inclusion.
+Local type inference, i.e. `var` that was introduced in Java 10 is also used extensively in the project. Local type inference is extensively used in other languages and we believe that it improves the legibility and quality of the codebase, hence its inclusion.
 
 It is true that we can lower the requirement to Java 10, or even Java 9 if we remove the sweet `var` syntax sugar. However, both versions do not have LTS and are no longer supported. Thereby, the decision was made for Java 11 which has LTS, to be the minimum required version.
 
