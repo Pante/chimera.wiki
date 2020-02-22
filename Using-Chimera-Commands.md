@@ -41,7 +41,7 @@ The commands created in the previous sections will not do nothing if executed as
 
 `Executable<T>` is a Chimera exclusive `Command<T>` subinterface that supports optional arguments and returns an integer indicating success.
 
-A `Executable<T>` or `Command<T>` of the last command or argument will be always be executed, i.e. if the user entered `"a b c"`, `c` will be executed. Given the same commands and if the user entered `"a b"` instead, `b` will be executed.
+A `Executable<T>` or `Command<T>` of the last command or argument will be always be executed, i.e. if the user entered `"a b c"`, The command bound to `c` will be executed. If the user entered `"a b"` instead, the command bound to `b` will be executed.
 
 In this examples, we edit the code snippets from the previous sections to attach an `Executable<CommandSender>`.
 ```Java
