@@ -2,7 +2,7 @@
   <li><a href = "https://github.com/Pante/Chimera/wiki">Home</a>
   <li>Commons
   <ul>
-    <li><a href = "https://github.com/Pante/Chimera/wiki/commands">Commands</a>
+    <li>Commands
     <ul>
       <li><a href = "https://github.com/Pante/Chimera/wiki/using-chimera-commands">Getting Started</a>
       <li><a href = "https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes">Custom ArgumentTypes</a>
