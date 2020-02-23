@@ -1,4 +1,4 @@
-Scribe Standalone is an annotation processor that generates a `plugin.yml` independent of build system, i.e. Gradle, Maven. To use it, ensure that annotation processing is not disabled via the `-proc:none` flag.
+Scribe Standalone is an annotation processor that generates a `plugin.yml`. To use it, ensure that annotation processing is not disabled via the `-proc:none` flag.
 
 **Prior to 4.4.0, the standalone processor was bundled with `scribe-annotations`. In later versions, the annotation processors have been moved to `scribe-standalone`.**
 
