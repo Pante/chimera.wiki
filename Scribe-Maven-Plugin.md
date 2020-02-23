@@ -1,5 +1,5 @@
 ### Getting Started
-Scribe Maven Pluginis an annotation processor that generates a `plugin.yml`. In addition, values can be inferred from a project's `pom.xml`.
+Scribe Maven Plugin is an annotation processor that generates a `plugin.yml`. In addition, values can be inferred from a project's `pom.xml`.
 
 ```XML
 <repository>
