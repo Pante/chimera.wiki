@@ -1,1 +1,45 @@
-placeholder
+### Getting Started
+Scribe Standalone is an annotation processor that generates a `plugin.yml`. Values can be inferred from a project's `pom.xml`.
+
+```XML
+<repository>
+  <id>chimera-releases</id>
+  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
+</repository>
+
+<dependencies>
+  <dependency>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>scribe-annotations</artifactId>
+    <version>4.5.0</version>
+  </dependency>
+</dependencies>
+
+<plugins>
+  <plugin>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>scribe-maven-plugin</artifactId>
+    <version>4.5.0</version>
+    <configuration>
+      <folder>...</folder> <!-- Folder in which to generate the plugin.yml, defaults to src/main/resources --!>
+    </configuration>
+    <executions>
+      <execution>
+        <goals>
+            <goal>scribe</goal>
+        </goals>
+      </execution>
+    </executions>
+  </plugin>
+</plugins>
+```
+
+***
+### Inferred Values
+| Annotation Field | `pom.xml` Field|
+| ---------------- | --------------- |
+| [`@Plugin(name = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Plugin.html#name()) | Project's `name` if present; otherwise the project's `artifactId` |
+| [`@Plugin(version = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Plugin.html#version()) | Project's `version` |
+| [`@API(INFERRED)`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/API.html#value()) | The `bukkit`, `craftbukkit`, `spigot-api`, `spigot`, or `paper` dependency's `version`  |
+| [`@Information(authors = {"..."})`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#authors()) | The `name`s of `contributor`s and `developer`s | [`@Information(description = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#description()) | Project's `description` |
+| [`@Information(url = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#url()) | Project's `url` |
