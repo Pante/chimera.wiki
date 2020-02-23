@@ -41,7 +41,8 @@ Scribe Standalone is an annotation processor that generates a `plugin.yml`. Valu
 | [`@Plugin(name = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Plugin.html#name()) | Project's `name` if present; otherwise the project's `artifactId` |
 | [`@Plugin(version = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Plugin.html#version()) | Project's `version` |
 | [`@API(INFERRED)`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/API.html#value()) | The `bukkit`, `craftbukkit`, `spigot-api`, `spigot`, or `paper` dependency's `version`  |
-| [`@Information(authors = {"..."})`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#authors()) | The `name`s of `contributor`s and `developer`s | [`@Information(description = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#description()) | Project's `description` |
+| [`@Information(authors = {"..."})`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#authors()) | The `name`s of `contributor`s and `developer`s |
+| [`@Information(description = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#description()) | Project's `description` |
 | [`@Information(url = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#url()) | Project's `url` |
 
 ***
