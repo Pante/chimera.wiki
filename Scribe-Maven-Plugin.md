@@ -36,7 +36,7 @@ Scribe Maven Plugin is an annotation processor that generates a `plugin.yml`. In
 
 ***
 ### Inferred Values
-| `plugin.yml` key | Annotation Field | `pom.xml` Field| 
+| `plugin.yml` key | Annotation field | `pom.xml` field| 
 | ---------------- | ---------------- | -------------- |
 | `name` | [`@Plugin(name = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Plugin.html#name()) | Project's `name` if present; otherwise the project's `artifactId` |
 | `version` | [`@Plugin(version = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Plugin.html#version()) | Project's `version` |
