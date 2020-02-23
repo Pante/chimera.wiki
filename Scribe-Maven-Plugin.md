@@ -21,7 +21,7 @@ Scribe Standalone is an annotation processor that generates a `plugin.yml`. Valu
     <artifactId>scribe-maven-plugin</artifactId>
     <version>4.5.0</version>
     <configuration>
-      <folder>...</folder> <!-- Folder in which to generate the plugin.yml, defaults to src/main/resources --!>
+      <folder>...</folder> <!-- Folder in which to generate the plugin.yml, defaults to src/main/resources -->
     </configuration>
     <executions>
       <execution>
@@ -43,3 +43,7 @@ Scribe Standalone is an annotation processor that generates a `plugin.yml`. Valu
 | [`@API(INFERRED)`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/API.html#value()) | The `bukkit`, `craftbukkit`, `spigot-api`, `spigot`, or `paper` dependency's `version`  |
 | [`@Information(authors = {"..."})`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#authors()) | The `name`s of `contributor`s and `developer`s | [`@Information(description = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#description()) | Project's `description` |
 | [`@Information(url = "...")`](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/com/karuslabs/scribe/annotations/Information.html#url()) | Project's `url` |
+
+***
+### Further Reference
+Please view [Getting Started](https://github.com/Pante/Chimera/wiki/Using-Scribe/) for more information.
