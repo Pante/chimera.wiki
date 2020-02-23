@@ -1,20 +1,19 @@
-<p align="center">
-  <img src = "https://i.imgur.com/TA6hOBq.png" alt = "Karus Labs Logo"/>
+<p align = "center">
+  <img src = "https://i.imgur.com/TA6hOBq.png">
 </p>
 
+Karus Labs' mono-repository for spigot libraries & tools.
+
+One of the flagship features of Chimera is the command framework that provides interoperability between Mojang's native [Brigadier](https://github.com/Mojang/brigadier) command framework and Spigot plugins. To our knowledge, this framework is the only one that exposes Brigadier directly. Unlike other frameworks, we rely on NMS for better correctness and performance. Please see the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-does-chimera-commands-require-nms) for more information.
+
+Please view [Using Chimera Commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) to get started.
+
+Chimera is also home to Scribe; a suite of tools to generate a `plugin.yml` at compile-time. Unlike other similar tools, Scribe also performs several additional checks to ensure the correctness of the emitted `plugin.yml`. Values can also be inferred from a project's `pom.xml` when using `Scribe Maven Plugin`.
+
+Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) to get started.
+
 ***
-Chimera is a repository of open source projects that aims to assist in the development of Spigot plugins. A flagship feature of this project is the command framework that provides interoperability between Mojang's native command framework, [Brigadier](https://github.com/Mojang/brigadier) and Spigot plugins. To our knowledge, this command framework is the only one that exposes brigadier directly. Unlike other frameworks, we rely on NMS instead of reflection to ensure correctness (i.e. existence of methods in a specific version) and better performance.
-
-Please view [Chimera Commands](https://github.com/Pante/Chimera/wiki/commands) and [Using Chimera Commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) for a full description and getting started.
-
-In addition, Chimera introduced the Scribe annotation processor in `4.3.0` that generates a `plugin.yml` from annotations at compile-time. Unlike most other generators, scribe performs additional checks to prove the correctness of the generated `plugin.yml`. This ensures that more errors are caught at compile-time rather than at runtime.
-
-Please view [Scribe Annotations](https://github.com/Pante/Chimera/wiki/scribe-annotations) for a full description and getting started.
-
-The `master` branch is bleeding edge and where unreleased changes are staged. Please view the [`stable`](https://github.com/Pante/Chimera/tree/stable) branch for the latest supported/sane release.
-
-***
-**This project requires Java 11+ [Why Java 11?](https://github.com/Pante/Chimera/wiki/faq#why-does-the-project-require-java-11-and-above)**
+**Requires Java 11+. [Why Java 11?](https://github.com/Pante/Chimera/wiki/faq#why-does-the-project-require-java-11-and-above)**
 
 [![Travis-CI](https://img.shields.io/travis/pante/chimera/master?logo=travis)](https://travis-ci.com/Pante/Chimera)
 [![Funding](https://img.shields.io/badge/%F0%9F%A4%8D%20-sponsorship-ff69b4?style=flat-square)](https://github.com/sponsors/Pante)
@@ -23,37 +22,30 @@ The `master` branch is bleeding edge and where unreleased changes are staged. Pl
 [![Stable Source Code](https://img.shields.io/badge/stable-branch-blue.svg)](https://github.com/Pante/Chimera/tree/stable)
 [![Discord](https://img.shields.io/discord/140273735772012544.svg?style=flat-square)](https://discord.gg/uE4C9NQ)
 
-| Chimera Version | Minecraft Version                        |
-|-----------------|------------------------------------------|
-| 4.1.0           | 1.13.2                                   |
-| 4.2.0           | 1.14, 1.14.1, 1.4.2, 1.14.3, 1.14.4      |
-| 4.3.0           | 1.14, 1.14.1, 1.4.2, 1.14.3, 1.14.4      |
-| 4.4.0           | 1.15                                     |
+| Chimera Version | Minecraft Version |
+|-----------------|-------------------|
+| 4.5.0           | 1.15.2            |
+| 4.4.0           | 1.15 - 1.15.2     |
+| 4.3.0           | 1.14 - 1.14.4     |
+| 4.2.0           | 1.14 - 1.14.4     |
+| 4.1.0           | 1.13.2            |
 
 ***
 #### Annotations - Contains general purpose annotations
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/annotations/)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/annotations/)
-[![javadoc](https://img.shields.io/badge/javadoc-4.4.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.4.0/annotations/apidocs/index.html)
+[![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/annotations/apidocs/index.html)
 ```XML
-
-<!-- Stable Builds -->
 <repository>
   <id>chimera-releases</id>
   <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<!-- Nightly Builds -->
-<repository>
-  <id>chimera-snapshots</id>
-  <url>https://repo.karuslabs.com/repository/chimera-snapshots/</url>
 </repository>
 
 <dependencies>
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>annotations</artifactId>
-      <version>4.4.0</version>
+      <version>4.5.0</version>
   </dependency>
 </dependencies>
 ```
@@ -62,79 +54,53 @@ The `master` branch is bleeding edge and where unreleased changes are staged. Pl
 #### Commons - Contains the command framework and other common utilities for Spigot plugin development
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/commons)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/commons)
-[![javadoc](https://img.shields.io/badge/javadoc-4.4.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.4.0/commons/apidocs/index.html)
+[![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/commons/apidocs/index.html)
 ```XML
 
-<!-- Stable Builds -->
 <repository>
   <id>chimera-releases</id>
   <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<!-- Nightly Builds -->
-<repository>
-  <id>chimera-snapshots</id>
-  <url>https://repo.karuslabs.com/repository/chimera-snapshots/</url>
 </repository>
 
 <dependencies>
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>commons</artifactId>
-      <version>4.4.0</version>
+      <version>4.5.0</version>
   </dependency>
 </dependencies>
 ```
 
 ***
-### Scribe - A collection of compile-time annotation processors that generates a plugin.yml
-
 #### Scribe Annotations - Contains annotations that other scribe projects use to generate a plugin.yml
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/scribe-annotations/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/scribe-annotations)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/scribe-annotations/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/scribe-annotations)
-[![javadoc](https://img.shields.io/badge/javadoc-4.4.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.4.0/scribe/scribe-annotations/apidocs/index.html)
+[![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/index.html)
 
-**Since 4.4.0, the annotation processors are packaged separately under `scribe-standalone`.**
 ```XML
-
-<!-- Stable Builds -->
 <repository>
   <id>chimera-releases</id>
   <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<!-- Nightly Builds -->
-<repository>
-  <id>chimera-snapshots</id>
-  <url>https://repo.karuslabs.com/repository/chimera-snapshots/</url>
 </repository>
 
 <dependencies>
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>scribe-annotations</artifactId>
-      <version>4.4.0</version>
+      <version>4.5.0</version>
   </dependency>
 </dependencies>
 ```
-***
 
-#### Scribe Standalone
+***
+#### Scribe Standalone - Standalone annotation processor that generates a plugin.yml
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/scribe-standalone/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/scribe-standalone)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/scribe-standalone/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/scribe-standalone)
-[![javadoc](https://img.shields.io/badge/javadoc-4.4.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.4.0/scribe/scribe-standalone/apidocs/index.html)
+[![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-standalone/apidocs/index.html)
 ```XML
-
-<!-- Stable Builds -->
 <repository>
   <id>chimera-releases</id>
   <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<!-- Nightly Builds -->
-<repository>
-  <id>chimera-snapshots</id>
-  <url>https://repo.karuslabs.com/repository/chimera-snapshots/</url>
 </repository>
 
 <!-- Standalone annotation processor, provides scribe-annotations as a transitive dependency -->
@@ -142,14 +108,42 @@ The `master` branch is bleeding edge and where unreleased changes are staged. Pl
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>scribe-standalone</artifactId>
-      <version>4.4.0</version>
+      <version>4.5.0</version>
   </dependency>
 </dependencies>
 ```
+
 ***
+#### Scribe Maven Plugin - Maven plugin that generates a plugin.yml and infers values from a project's pom.xml
+[![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/scribe-maven-plugin/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/scribe-maven-plugin)
+[![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/scribe-maven-plugin/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/scribe-maven-plugin)
+[![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-maven-plugin/apidocs/index.html)
+```XML
+<repository>
+  <id>chimera-releases</id>
+  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
+</repository>
 
+<dependencies>
+  <dependency>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>scribe-annotations</artifactId>
+    <version>4.5.0</version>
+  </dependency>
+</dependencies>
 
-#### Deprecation & Minecraft Version Support Policy
-In general, deprecated methods will remain for either one major release or minor release before being subsequently removed. It is a deliberate decision by us to support only the latest Minecraft version with each release. We have no intentions of supporting older versions of the game.
-
-
+<plugins>
+  <plugin>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>scribe-maven-plugin</artifactId>
+    <version>4.5.0</version>
+    <executions>
+      <execution>
+        <goals>
+            <goal>scribe</goal>
+        </goals>
+      </execution>
+    </executions>
+  </plugin>
+</plugins>
+```
