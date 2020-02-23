@@ -1,5 +1,5 @@
 ### Getting Started
-Scribe Standalone is an annotation processor that generates a `plugin.yml`. Values can be inferred from a project's `pom.xml`.
+Scribe Maven Pluginis an annotation processor that generates a `plugin.yml`. In addition, values can be inferred from values in a project's `pom.xml`.
 
 ```XML
 <repository>
