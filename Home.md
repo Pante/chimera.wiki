@@ -4,11 +4,11 @@
 
 Karus Labs' mono-repository for spigot libraries & tools.
 
-One of the flagship features of Chimera is the command framework that provides interoperability between Mojang's native [Brigadier](https://github.com/Mojang/brigadier) command framework and Spigot plugins. To our knowledge, this framework is the only one that exposes Brigadier directly. Unlike other frameworks, we rely on NMS for better correctness and performance. Please see the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-does-chimera-commands-require-nms) for more information.
+One of the flagship features of Chimera is the command framework that provides interoperability between Mojang's native [Brigadier](https://github.com/Mojang/brigadier) command framework and Spigot plugins. To our knowledge, only this framework exposes Brigadier directly. Unlike other frameworks, we rely on NMS for better correctness and performance. Please see the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-does-chimera-commands-require-nms) for more information.
 
 Please view [Using Chimera Commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) to get started.
 
-Chimera is also home to Scribe; a suite of tools to generate a `plugin.yml` at compile-time. Unlike other similar tools, Scribe also performs several additional checks to ensure the correctness of the emitted `plugin.yml`. Values can also be inferred from a project's `pom.xml` when using `Scribe Maven Plugin`.
+Chimera also contains Scribe; a suite of tools to generate a `plugin.yml` at compile-time. Unlike other similar tools, Scribe also performs several additional checks to ensure the correctness of the emitted `plugin.yml`. Values can also be inferred from a project's `pom.xml` when using `Scribe Maven Plugin`.
 
 Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) to get started.
 
