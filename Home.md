@@ -4,15 +4,16 @@
 
 Karus Labs' mono-repository for spigot libraries & tools.
 
-One of the flagship features of Chimera is the command framework that provides interoperability between Mojang's native [Brigadier](https://github.com/Mojang/brigadier) command framework and Spigot plugins. To our knowledge, only this framework exposes Brigadier directly. Unlike other frameworks, we rely on NMS for better correctness and performance. Please see the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-does-chimera-commands-require-nms) for more information.
+A flagship feature of Chimera is the command framework that provides interoperability between Mojang's [Brigadier](https://github.com/Mojang/brigadier) command framework and Spigot plugins. To our knowledge, only this framework exposes Brigadier directly. Unlike other frameworks, we rely on NMS for better correctness and performance. Please read the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-does-chimera-commands-require-nms) for more information.
 
-Please view [Using Chimera Commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) to get started.
+Please read [using Chimera Commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) to get started.
 
-Chimera also contains Scribe; a suite of tools to generate a `plugin.yml` at compile-time. Unlike other similar tools, Scribe also performs several additional checks to ensure the correctness of the emitted `plugin.yml`. Values can also be inferred from a project's `pom.xml` when using `Scribe Maven Plugin`.
+Chimera also contains Scribe; a suite of tools to generate a `plugin.yml` at compile-time. Several additional checks are also performed to ensure the correctness of the `plugin.yml`. When using `Scribe Maven Plugin`, values can be inferred from a project's `pom.xml`.
 
-Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) to get started.
+Please view [using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) to get started.
 
 ***
+
 **Requires Java 11+. [Why Java 11?](https://github.com/Pante/Chimera/wiki/faq#why-does-the-project-require-java-11-and-above)**
 
 [![Travis-CI](https://img.shields.io/travis/pante/chimera/master?logo=travis)](https://travis-ci.com/Pante/Chimera)
@@ -30,24 +31,25 @@ Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) t
 | 4.2.0           | 1.14 - 1.14.4     |
 | 4.1.0           | 1.13.2            |
 
+#### Maven Repository
+```XML
+<repository>
+  <id>chimera-releases</id>
+  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
+</repository>
+```
+
 ***
 #### Annotations - Contains general purpose annotations
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/annotations/)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/annotations/)
 [![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/annotations/apidocs/index.html)
 ```XML
-<repository>
-  <id>chimera-releases</id>
-  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<dependencies>
-  <dependency>
-      <groupId>com.karuslabs</groupId>
-      <artifactId>annotations</artifactId>
-      <version>4.5.0</version>
-  </dependency>
-</dependencies>
+<dependency>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>annotations</artifactId>
+    <version>4.5.0</version>
+</dependency>
 ```
 
 ***
@@ -56,19 +58,11 @@ Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) t
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/commons)
 [![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/commons/apidocs/index.html)
 ```XML
-
-<repository>
-  <id>chimera-releases</id>
-  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<dependencies>
-  <dependency>
-      <groupId>com.karuslabs</groupId>
-      <artifactId>commons</artifactId>
-      <version>4.5.0</version>
-  </dependency>
-</dependencies>
+<dependency>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>commons</artifactId>
+    <version>4.5.0</version>
+</dependency>
 ```
 
 ***
@@ -78,18 +72,11 @@ Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) t
 [![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-annotations/apidocs/index.html)
 
 ```XML
-<repository>
-  <id>chimera-releases</id>
-  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<dependencies>
-  <dependency>
-      <groupId>com.karuslabs</groupId>
-      <artifactId>scribe-annotations</artifactId>
-      <version>4.5.0</version>
-  </dependency>
-</dependencies>
+<dependency>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>scribe-annotations</artifactId>
+    <version>4.5.0</version>
+</dependency>
 ```
 
 ***
@@ -98,19 +85,12 @@ Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) t
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/scribe-standalone/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/scribe-standalone)
 [![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-standalone/apidocs/index.html)
 ```XML
-<repository>
-  <id>chimera-releases</id>
-  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
 <!-- Standalone annotation processor, provides scribe-annotations as a transitive dependency -->
-<dependencies>
-  <dependency>
-      <groupId>com.karuslabs</groupId>
-      <artifactId>scribe-standalone</artifactId>
-      <version>4.5.0</version>
-  </dependency>
-</dependencies>
+<dependency>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>scribe-standalone</artifactId>
+    <version>4.5.0</version>
+</dependency>
 ```
 
 ***
@@ -119,18 +99,11 @@ Please view [Using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) t
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/scribe-maven-plugin/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/scribe-maven-plugin)
 [![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-maven-plugin/apidocs/index.html)
 ```XML
-<repository>
-  <id>chimera-releases</id>
-  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
-
-<dependencies>
-  <dependency>
-    <groupId>com.karuslabs</groupId>
-    <artifactId>scribe-annotations</artifactId>
-    <version>4.5.0</version>
-  </dependency>
-</dependencies>
+<dependency>
+  <groupId>com.karuslabs</groupId>
+  <artifactId>scribe-annotations</artifactId>
+  <version>4.5.0</version>
+</dependency>
 
 <plugins>
   <plugin>
