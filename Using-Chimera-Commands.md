@@ -1,9 +1,16 @@
-#### Creating a Command
-A command can be either a `Literal` (recommended) or `LiteralCommandNode`. Both represent a literal command that can contain any number of subcommands and arguments. For brevity sake, only `Literal` is used in the example below.
+### Overview
 
-`Literal` is a Chimera exclusive `LiteralCommandNode` subclass that supports aliases, optional children and modification of otherwise non-modifiable fields.
+This guide provides a walkthrough of the creation of a `/tell` command using Chimera's imperative style. If you prefer to use annotations, please view this [guide](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations) instead. 
 
-A `Literal` can be built using a builder created using either `Literal.of(name)` or the more verbose `Literal.<CommandSender>builder(name)`.
+The `/tell` command allows one player to send a message to one or many other players. It's syntax is `/tell <player | players> <message>`. The command also has an alias, `/t`. Suggestions are provided for each argument. For `<player | players>`, it's the names of visible online players and for `<message`>, it's `Hello World!`. Lastly, should no arguments be provided, the message, `Hello darkness my old friend` will be displayed.
+
+***
+### Creating the `/tell` command
+
+In Chimera, a command is represented by either a `Literal` or `LiteralCommandNode`. Both can contain any number of arguments or child commands. It is recommended to use `Literal`; a subclass of `LiteralCommandNode` that may contain aliases and optional children instead.
+
+A `Literal` can be created using a builder via `Literal.of(name)` or `Literal.<CommandSender>builder(name)`.
+
 ```Java
 import com.karuslabs.commons.command.tree.nodes.Literal;
 
@@ -13,47 +20,62 @@ Literal<CommandSender> tell = Literal.of("tell").alias("t")
 ```
 
 ***
-#### Creating an Argument
-An argument can be either an `Argument` (recommended) or `ArgumentCommandNode`. Both represent a variable argument that can be parsed into a type based on its `ArgumentType`. 
+### Creating the `/tell` command arguments
 
-`Argument` is a Chimera exclusive `ArgumentCommandNode` subclass that supports optional children and modification of otherwise non-modifiable fields.
+In Chimera, an argument is represented by either a `Argument` or `ArgumentCommandNode`. Both contain an `ArgumentType` used to resolve a `String` to a type and optionally a `SuggestionProvider` to provide completion suggestions. It is recommended to use `Argument`; a subclass of `ArgumentCommandNode`.
 
-An `Argument` can be built using a builder created using either `Argument.of(name, type)` or the more verbose `Argument.<CommandSender>builder(name, type)`.
+An `Argument` can be created using a builder via `Argument.of(name, type)` or `Argument.<CommandSender>builder(name, type)`.
 
-In this example, we will create two arguments using different inbuilt `ArgumentType`s. Inbuilt types provided by Chimera provide suggestions by default. Creating a custom `ArgumentType` is beyond the scope of this guide. For brevity sake, only `Argument` is used in the example below.
+`<player | players>`:
 ```Java
 import com.karuslabs.commons.command.tree.nodes.Argument;
 import com.karuslabs.commons.command.types.PlayersType;
 
+// Inbuilt players type provided by Chimera
+Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType()); 
+```
+
+`<message>`:
+```Java
+import com.karuslabs.commons.command.tree.nodes.Argument;
 import com.mojang.brigadier.arguments.StringArgumentType;
 
-Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType()); // Inbuilt players type provided by Chimera
+// Inbuilt string type provided by Mojang
+Argument.Builder<CommandSender, String> message = Argument.of("message", StringArgumentType.string()) 
+                                                          .suggests((c, builder) -> builder
+                                                              .suggest("\"Hello World!\"").buildFuture()
+                                                           );
+```
 
-Argument.Builder<CommandSender, String> message = Argument.of("message", StringArgumentType.string()) // Inbuilt string type provided by Mojang
-                                                          .suggests((context, builder) -> builder.suggest("\"Hello World!\"").buildFuture());
-        
+Chaining the arguments:
+```Java
 Argument<CommandSender, List<Player>> arguments = players.then(message).build(); // Chains player and message
 ```
 
 ***
-#### Adding Behaviour to a Command and Argument
-The commands created in the previous sections will not do nothing if executed as we did not define any behaviour for them. Behaviour can be attached to the commands using either `Executable<T>` (recommended) or `Command<T>`.
+### Adding behaviour
 
-`Executable<T>` is a Chimera exclusive `Command<T>` subinterface that supports optional arguments and returns an integer indicating success.
+Until now, nothing will happen when the `/tell` command is executed since it does not have any behaviour. 
 
-A `Executable<T>` or `Command<T>` of the last command or argument will be always be executed, i.e. if the user entered `"a b c"`, The command bound to `c` will be executed. If the user entered `"a b"` instead, the command bound to `b` will be executed.
+To define a command's behaviour, either an `Executable<T>` or `Command<T>` is used. It is recommended to use an `Executable<T>`; a subtype of `Command<T>` that allows optional arguments and automatically returns an integer code indicating success.
 
-In this examples, we edit the code snippets from the previous sections to attach an `Executable<CommandSender>`.
+Both a `Literal` and `Argument` may contain an `Executable<T>`. The last command or argument in a chain will always be executed. Given `/tell PlayerName "a message"`, the `Executable<T>` bound to the `Argument` that represents `<message>` will be executed.
+
+Editing the `Literal` in the previous section yields:
 ```Java
 import com.karuslabs.commons.command.Executable;
         
 
 Literal<CommandSender> tell = Literal.of("tell").alias("t")
-                                     .executes(context -> context.getSource().sendMessage("Hello darkness my old friend")) // <-- Add this
+                                     // Add the following
+                                     .executes(context -> 
+                                        context.getSource().sendMessage("Hello darkness my old friend")) 
                                      .then(message)
                                      .build();
+```
 
-Argument.Builder<CommandSender, List<Player>> players = Argument.of("players", new PlayersType());
+Editing the `Argument` that represents <message> in the previous section yields:
+```Java
 Argument.Builder<CommandSender, String> message = Argument.of("message", StringArgumentType.string())
                                                           .executes(context -> { // <-- Add this
                                                               CommandSender sender = context.getSource();
@@ -66,22 +88,25 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
 ```
 
 ***
-#### Registering the Command
-After creating a command, its arguments and attaching behaviour to it, the command must be registered to a `Dispatcher`. A `Dispatcher` is the entry point of the framework to which commands are registered.
+### Registering the command
 
-Registered commands are not immediately available if registered after `YourPlugin.onLoad()` and `YourPlugin.onEnable()`. In such cases, `Dispatcher.update()` must be manually called.
+The last step after creating the command is to register it with a `Dispatcher`. A `Dispatcher` is the entry point of the framework with which commands are registered.
+
+Commands not registered in `JavaPlugin.onLoad()` or `JavaPlugin.onEnable()` will only be available after `Dispatcher.update()` is called.
 
 ```Java
 import com.karuslabs.commons.command.Dispatcher;
 
 Dispatcher dispatcher = Dispatcher.of(yourPlugin);
 dispatcher.getRoot().addChild(tell);
-dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
+// Only needed if called outside JavaPlugin.onLoad() or JavaPlugin.onEnable()
+dispatcher.update(); 
 ```
 
 ***
-#### Putting Everything Together
-After finishing this guide, the `tell` command should look something like this.
+### Putting it all together
+
+In the end, the `/tell` command assembled from the previous sections would look like:
 
 ```Java
 import com.karuslabs.commons.command.Dispatcher;
@@ -111,18 +136,23 @@ Literal<CommandSender> tell = Literal.of("tell").alias("t")
 
 Dispatcher dispatcher = Dispatcher.of(yourPlugin);
 dispatcher.getRoot().addChild(tell);
-dispatcher.update(); // Only needed if we added "tell" after YourPlugin.onLoad() and YourPlugin.onEnable() has been called.
+// Only needed if called outside JavaPlugin.onLoad() or JavaPlugin.onEnable()
+dispatcher.update();
 ```
 <br>
 
-Testing the `tell` command in-game will yield the following.
+Entering `/tell` in-game yields:
+<br>
 
 ![Partial Command Execution](https://thumbs.gfycat.com/EverlastingFearlessKingfisher-size_restricted.gif)
+
+Entering `/tell "@r, PanteLegacy" "Hello World!"` in-game yields:
+<br>
 
 ![Full Command Execution](https://thumbs.gfycat.com/BlueDetailedKronosaurus-size_restricted.gif)
 
 ***
-#### Further Reference
+### What's next?
 * [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.5.0/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/).
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
