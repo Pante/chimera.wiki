@@ -105,18 +105,16 @@ Please view [using Scribe](https://github.com/Pante/Chimera/wiki/using-scribe) t
   <version>4.5.0</version>
 </dependency>
 
-<plugins>
-  <plugin>
-    <groupId>com.karuslabs</groupId>
-    <artifactId>scribe-maven-plugin</artifactId>
-    <version>4.5.0</version>
-    <executions>
-      <execution>
-        <goals>
-            <goal>scribe</goal>
-        </goals>
-      </execution>
-    </executions>
-  </plugin>
-</plugins>
+<plugin>
+  <groupId>com.karuslabs</groupId>
+  <artifactId>scribe-maven-plugin</artifactId>
+  <version>4.5.0</version>
+  <executions>
+    <execution>
+      <goals>
+          <goal>scribe</goal>
+      </goals>
+    </execution>
+  </executions>
+</plugin>
 ```
