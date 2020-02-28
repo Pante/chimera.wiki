@@ -12,18 +12,18 @@ We understand that most servers and plugins are using Java 8; that most develope
 ***
 ### Why does Chimera Commands require NMS?
 
-Interaction between Brigadier and NMS is complex and intertwined. It is extremely difficult and inefficient to rely on reflection to dance between Spigot and NMS types. In addition, Cartesian types rely on the NMS `ArgumentVec` types which again makes it impractical to use reflection.
+Interactions between Brigadier and NMS are complex and intertwined. It is extremely difficult and inefficient to rely on reflection to dance between Spigot and NMS types. In addition, Cartesian types rely on the NMS `ArgumentVec` types which again makes it impractical to use reflection.
 
 In summary, NMS provides better correctness guarantees and performance over reflection.
 
 ***
-### How do I use nightly/`SNAPSHOT` builds?
+### How do I use `SNAPSHOT` releases?
 
 Use the [nightly repository](https://repo.karuslabs.com/repository/chimera-snapshots).
 
 ```XML
 <repository>
-  <id>chimera-releases</id>
+  <id>chimera-snapshots</id>
   <url>https://repo.karuslabs.com/repository/chimera-snapshots/</url>
 </repository>
 ```
