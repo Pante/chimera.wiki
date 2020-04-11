@@ -1,11 +1,11 @@
 ### Overview
 
-This guide provides a walkthrough of the creation of a `/tell` command using Chimera's imperative style. If you prefer to use annotations, please view this [guide](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations) instead. 
+This guide provides a walkthrough of creating a `/tell` command using Chimera's imperative style. If you prefer to use annotations, please view [Creating Commands Using Annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations) instead. 
 
-The `/tell` command allows one player to send a message to one or many other players. It's syntax is `/tell <player | players> <message>`. The command also has an alias, `/t`. Suggestions are provided for each argument. For `<player | players>`, it's the names of visible online players and for `<message`>, it's `Hello World!`. Lastly, should no arguments be provided, the message, `Hello darkness my old friend` will be displayed.
+The _/tell_ command allows one player to send a message to one or many other players. It's syntax is `/tell <player | players> <message>`. The command also has an alias, _/t_. Suggestions are provided for each argument. For `<player | players>`, it's the names of visible online players and for `<message`>, it's _Hello World!_. Lastly, should no arguments be provided, the message, _Hello darkness my old friend_ will be displayed.
 
 ***
-### Creating the `/tell` command
+### Creating the _/tell_ command
 
 In Chimera, a command is represented by either a `Literal` or `LiteralCommandNode`. Both can contain any number of arguments or child commands. It is recommended to use `Literal`; a subclass of `LiteralCommandNode` that may contain aliases and optional children instead.
 
@@ -20,7 +20,7 @@ Literal<CommandSender> tell = Literal.of("tell").alias("t")
 ```
 
 ***
-### Creating the `/tell` command arguments
+### Creating the _/tell_ command arguments
 
 In Chimera, an argument is represented by either a `Argument` or `ArgumentCommandNode`. Both contain an `ArgumentType` used to resolve a `String` to a type and optionally a `SuggestionProvider` to provide completion suggestions. It is recommended to use `Argument`; a subclass of `ArgumentCommandNode`.
 
@@ -55,11 +55,11 @@ Argument<CommandSender, List<Player>> arguments = players.then(message).build();
 ***
 ### Adding behaviour
 
-Until now, nothing will happen when the `/tell` command is executed since it does not have any behaviour. 
+Until now, nothing will happen when the _/tell_ command is executed since it does not have any behaviour. 
 
 To define a command's behaviour, either an `Executable<T>` or `Command<T>` is used. It is recommended to use an `Executable<T>`; a subtype of `Command<T>` that allows optional arguments and automatically returns an integer code indicating success.
 
-Both a `Literal` and `Argument` may contain an `Executable<T>`. The last command or argument in a chain will always be executed. Given `/tell PlayerName "a message"`, the `Executable<T>` bound to the `Argument` that represents `<message>` will be executed.
+Both a `Literal` and `Argument` may contain an `Executable<T>`. The last command or argument in a chain will always be executed. Given _/tell PlayerName "a message"_, the `Executable<T>` bound to the `Argument` that represents `<message>` will be executed.
 
 Editing the `Literal` in the previous section yields:
 ```Java
@@ -106,7 +106,7 @@ dispatcher.update();
 ***
 ### Putting it all together
 
-In the end, the `/tell` command assembled from the previous sections would look like:
+In the end, the _/tell_ command assembled from the previous sections would look like:
 
 ```Java
 import com.karuslabs.commons.command.Dispatcher;
@@ -141,12 +141,12 @@ dispatcher.update();
 ```
 <br>
 
-Entering `/tell` in-game yields:
+Entering _/tell_ in-game yields:
 <br>
 
 ![Partial Command Execution](https://thumbs.gfycat.com/EverlastingFearlessKingfisher-size_restricted.gif)
 
-Entering `/tell "@r, PanteLegacy" "Hello World!"` in-game yields:
+Entering _/tell "@r, PanteLegacy" "Hello World!"_ in-game yields:
 <br>
 
 ![Full Command Execution](https://thumbs.gfycat.com/BlueDetailedKronosaurus-size_restricted.gif)
