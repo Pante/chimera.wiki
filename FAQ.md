@@ -17,9 +17,9 @@ Interactions between Brigadier and NMS are complex and intertwined. It is extrem
 In summary, NMS provides better correctness guarantees and performance over reflection.
 
 ***
-### How do I use `SNAPSHOT` releases?
+### How do I use _SNAPSHOT_ releases?
 
-Use the [nightly repository](https://repo.karuslabs.com/repository/chimera-snapshots).
+Use the [snapshot repository](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/).
 
 ```XML
 <repository>
