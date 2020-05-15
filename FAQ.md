@@ -1,3 +1,10 @@
+## Table Of Contents
+* [General](#General)
+* [API Design Decisions](#API-Design-Decisions)
+
+***
+## General
+
 ### Why does the project require Java 11 and above?
 
 Chimera uses several new APIs and language features introduced in Java 9 & above.
@@ -10,11 +17,11 @@ We _could_ use Java 10, or Java 9 if we refrain from using local type inference.
 We understand that most servers and plugins are using Java 8; that most developers cannot/will not use the library. Nevertheless, we stand by our decision to use Java 11. We encourage developers and server owners to upgrade to Java 11+ to leverage on the improvements to the language and JVM over the 6 years since Java 8 was released.
 
 ***
-### Why does Chimera Commands require NMS?
+### What is Chimera's deprecation & Minecraft version support policy?
 
-Interactions between Brigadier and NMS are complex and intertwined. It is extremely difficult and inefficient to rely on reflection to dance between Spigot and NMS types. In addition, Cartesian types rely on the NMS `ArgumentVec` types which again makes it impractical to use reflection.
+The project is stable and breaking API changes are extremely unlikely. That being said, breaking changes may be introduced in major or minor releases.
 
-In summary, NMS provides better correctness guarantees and performance over reflection.
+Chimera will only support the latest Minecraft version at the time of release. We have no plans to support older versions of the game.
 
 ***
 ### How do I use _SNAPSHOT_ releases?
@@ -29,13 +36,15 @@ Use the [snapshot repository](https://repo.karuslabs.com/service/rest/repository
 ```
 
 ***
-### What is Chimera's deprecation & Minecraft version support policy?
+## API Design Decisions
 
-The project is stable and breaking API changes are extremely unlikely. That being said, breaking changes may be introduced in major or minor releases.
+### Why does Chimera Commands require NMS?
 
-Chimera will only support the latest Minecraft version at the time of release. We have no plans to support older versions of the game.
+Interactions between Brigadier and NMS are complex and intertwined. It is extremely difficult and inefficient to rely on reflection to dance between Spigot and NMS types. In addition, Cartesian types rely on the NMS `ArgumentVec` types which again makes it impractical to use reflection.
 
-***
+In summary, NMS provides better correctness guarantees and performance over reflection.
+
+*** 
 ### Why doesn't Chimera Commands have a caching mechanism?
 
 Early development builds of Chimera supported caching of suggestions and parsed arguments. However, we ran into issues that blocked progress. 
