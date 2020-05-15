@@ -53,3 +53,8 @@ Chiefly was the frequency at which the server was asked to provide suggestions w
 
 In the end, we felt it to be more hassle than worth and that it can be better implemented in 3rd-party custom types if the need arises.
 
+### Why must fields annotated with `@Bind` be `public` and `final`?
+
+Requiring fields annotated with `@Bind` to be `public` both facilitates code generation and simplifies the resultant code. To support non-public fields will pose additional and needless complexity when accessing the fields in the generated code. Furthermore, encapsulation will be broken if non-public fields are accessed in another (generated) class.
+
+Mutable `@Bind` fields introduce a slew of unexpected and suprising behaviour
