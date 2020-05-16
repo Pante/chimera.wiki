@@ -29,6 +29,10 @@ Use the [snapshot repository](https://repo.karuslabs.com/service/rest/repository
 ```
 <br>
 <br>
+<br>
+
+***
+
 ### Why does Chimera Commands require NMS?
 
 Interactions between Brigadier and NMS are complex and intertwined. It is extremely difficult and inefficient to rely on reflection to dance between Spigot and NMS types. In addition, Cartesian types rely on the NMS `ArgumentVec` types which again makes it impractical to use reflection.
@@ -36,9 +40,6 @@ Interactions between Brigadier and NMS are complex and intertwined. It is extrem
 In summary, NMS provides better correctness guarantees and performance over reflection.
 <br>
 <br>
-<br>
-
-***
 ### Why doesn't Chimera Commands have a caching mechanism?
 
 Early development builds of Chimera supported caching of suggestions and parsed arguments. However, we ran into issues that blocked progress. 
