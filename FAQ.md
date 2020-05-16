@@ -2,7 +2,6 @@
 * [General](#General)
 * [API Design Decisions](#API-Design-Decisions)
 
-***
 ## General
 
 ### Why does the project require Java 11 and above?
