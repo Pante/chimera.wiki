@@ -1,15 +1,14 @@
 ### Overview
 
-This guide provides a walkthrough of creating a `/tell` command using Chimera's imperative style. If you prefer to use annotations, please view [Creating Commands Using Annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations) instead. 
+This guide provides a walkthrough of the creation of a _tell_ command using Chimera's `Builder`s. If you prefer to use annotations, please view [using annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations) instead.
 
-The _/tell_ command allows one player to send a message to one or many other players. It's syntax is `/tell <player | players> <message>`. The command also has an alias, _/t_. Suggestions are provided for each argument. For `<player | players>`, it's the names of visible online players and for `<message`>, it's _Hello World!_. Lastly, should no arguments be provided, the message, _Hello darkness my old friend_ will be displayed.
+Our _tell_ command allows a player to send a message to one or more other players. It's syntax is `/tell|t <player>|<players> <messages>`. Suggestions are provided for each argument. For `<player>` and `<players>`, it's the names of visible, online players. For `<messages>`, it's `Hello World!`. Lastly, the message, `Hello darkness my old friend` is displayed if no arguments are given.
+<br>
+<br>
+### Creating the _tell_ command
+A command is represented by either a `Literal` or `LiteralCommandNode`. Both can contain an arbitrary number of arguments or child commands. It is recommended to use `Literal` as it may contain aliases and optional children. 
 
-***
-### Creating the _/tell_ command
-
-In Chimera, a command is represented by either a `Literal` or `LiteralCommandNode`. Both can contain any number of arguments or child commands. It is recommended to use `Literal`; a subclass of `LiteralCommandNode` that may contain aliases and optional children instead.
-
-A `Literal` can be created using a builder via `Literal.of(name)` or `Literal.<CommandSender>builder(name)`.
+A `Literal` can be created through a builder returned by `Literal.<CommandSender>builder(name)` or `Literal.of(name)`.
 
 ```Java
 import com.karuslabs.commons.command.tree.nodes.Literal;
@@ -18,15 +17,16 @@ Literal<CommandSender> tell = Literal.of("tell").alias("t")
                                      .then(arguments) // covered in the next section
                                      .build();
 ```
+<br>
+<br>
 
-***
-### Creating the _/tell_ command arguments
+### Creating the `<player>`, `<players>` and `<message>` arguments
 
-In Chimera, an argument is represented by either a `Argument` or `ArgumentCommandNode`. Both contain an `ArgumentType` used to resolve a `String` to a type and optionally a `SuggestionProvider` to provide completion suggestions. It is recommended to use `Argument`; a subclass of `ArgumentCommandNode`.
+An argument is represented by either a `Argument` or `ArgumentCommandNode`. Both contain an `ArgumentType` that is used to resolve a string to a type. An `SuggestionProvider` can also optionally be used to provide completion suggestions. It is recommended to use `Argument`.
 
-An `Argument` can be created using a builder via `Argument.of(name, type)` or `Argument.<CommandSender>builder(name, type)`.
+An `Argument` can be created through a builder returned by `Argument.<CommandSender>builder(name, type)` or  `Argument.of(name, type)`.
 
-`<player | players>`:
+`<player> | <players>`:
 ```Java
 import com.karuslabs.commons.command.tree.nodes.Argument;
 import com.karuslabs.commons.command.types.PlayersType;
@@ -51,19 +51,18 @@ Chaining the arguments:
 ```Java
 Argument<CommandSender, List<Player>> arguments = players.then(message).build(); // Chains player and message
 ```
+<br>
+<br>
 
-***
-### Adding behaviour
+### Defining a command's behaviour
 
-Until now, nothing will happen when the _/tell_ command is executed since it does not have any behaviour. 
+Until now, nothing will happen if the _tell_ command is executed since it does not contain any behaviour. To define a command's behaviour, we must use either an `Execution<T>` or Command<T>`. It is recommend to use `Execution<T>` since it allows optional arguments, and provides the source as a parameter.
 
-To define a command's behaviour, either an `Executable<T>` or `Command<T>` is used. It is recommended to use an `Executable<T>`; a subtype of `Command<T>` that allows optional arguments and automatically returns an integer code indicating success.
-
-Both a `Literal` and `Argument` may contain an `Executable<T>`. The last command or argument in a chain will always be executed. Given _/tell PlayerName "a message"_, the `Executable<T>` bound to the `Argument` that represents `<message>` will be executed.
+The last literal or argument in a chain is always executed, e.g. given the input `/tell Bob "I'm a banana"`, the `Execution<T>` bound to the `Argument` that represents `<message>` will be executed.
 
 Editing the `Literal` in the previous section yields:
 ```Java
-import com.karuslabs.commons.command.Executable;
+import com.karuslabs.commons.command.Execution;
         
 
 Literal<CommandSender> tell = Literal.of("tell").alias("t")
@@ -86,31 +85,31 @@ Argument.Builder<CommandSender, String> message = Argument.of("message", StringA
                                                            })
                                                           .suggests((context, builder) -> builder.suggest("\"Hello World!\"").buildFuture());
 ```
+<br>
+<br>
 
-***
-### Registering the command
+### Registering a command
 
-The last step after creating the command is to register it with a `Dispatcher`. A `Dispatcher` is the entry point of the framework with which commands are registered.
-
-Commands not registered in `JavaPlugin.onLoad()` or `JavaPlugin.onEnable()` will only be available after `Dispatcher.update()` is called.
+The final step after creating the command is to register it with a `Disptcher`. Commands not registered in either `JavaPlugin.onLoad()` or `JavaPlugin.onEnable()` will only be available after `Dispatcher.update()` is called.
 
 ```Java
-import com.karuslabs.commons.command.Dispatcher;
+import com.karuslabs.commons.command.dispatcher.Dispatcher;
 
 Dispatcher dispatcher = Dispatcher.of(yourPlugin);
 dispatcher.getRoot().addChild(tell);
 // Only needed if called outside JavaPlugin.onLoad() or JavaPlugin.onEnable()
 dispatcher.update(); 
 ```
+<br>
+<br>
 
-***
-### Putting it all together
+### Putting it together
 
-In the end, the _/tell_ command assembled from the previous sections would look like:
+In the end, our _tell_ command should look like:
 
 ```Java
-import com.karuslabs.commons.command.Dispatcher;
-import com.karuslabs.commons.command.Executable;
+import com.karuslabs.commons.command.Exeuction;
+import com.karuslabs.commons.command.dispatcher.Dispatcher;
 import com.karuslabs.commons.command.tree.nodes.Literal;
 import com.karuslabs.commons.command.tree.nodes.Argument;
 import com.karuslabs.commons.command.types.PlayersType;
@@ -141,7 +140,11 @@ dispatcher.update();
 ```
 <br>
 
-Entering _/tell_ in-game yields:
+### Taking the _tell_ command for a spin
+
+We have completed creating our _tell_ command and it's time to test it.
+
+Entering `/tell` in-game yields:
 <br>
 
 ![Partial Command Execution](https://thumbs.gfycat.com/EverlastingFearlessKingfisher-size_restricted.gif)
@@ -150,11 +153,12 @@ Entering _/tell "@r, PanteLegacy" "Hello World!"_ in-game yields:
 <br>
 
 ![Full Command Execution](https://thumbs.gfycat.com/BlueDetailedKronosaurus-size_restricted.gif)
-
-***
-### What's next?
-* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.5.0/commons/apidocs/index.html)
+<br>
+<br>
+### Where to next?
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.6.0/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/).
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
 * [Creating commands using annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations)
 * [Cookbook](https://github.com/Pante/chimera/wiki/cookbook)
+
