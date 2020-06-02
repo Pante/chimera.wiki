@@ -149,7 +149,7 @@ Entering `/tell` in-game yields:
 
 ![Partial Command Execution](https://thumbs.gfycat.com/EverlastingFearlessKingfisher-size_restricted.gif)
 
-Entering _/tell "@r, PanteLegacy" "Hello World!"_ in-game yields:
+Entering `/tell "@r, PanteLegacy" "Hello World!"` in-game yields:
 <br>
 
 ![Full Command Execution](https://thumbs.gfycat.com/BlueDetailedKronosaurus-size_restricted.gif)
