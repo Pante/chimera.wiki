@@ -9,7 +9,7 @@ Karus Labs' mono-repository for spigot libraries & tools.
 
 Chimera provides a command library built to be interoperable between Mojang's [Brigadier](https://github.com/Mojang/brigadier) and Spigot. Unlike other libraries, we rely on NMS for better correctness and performance. Please read the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-does-chimera-commands-require-nms) for more information. In addition, Chimera also provides command annotations that are compiled ahead-of-time instead of relying on reflection at runtime. It is to our knowledge that this is the only library to do so.
 
-Please read [using commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) or [using Chimera annotations]((https://github.com/Pante/Chimera/wiki/using-command-annotations) to get started.
+Please read [using commands](https://github.com/Pante/Chimera/wiki/using-chimera-commands) or [using Chimera annotations](https://github.com/Pante/Chimera/wiki/using-command-annotations) to get started.
 
 Chimera also contains Scribe; a suite of tools to generate a `plugin.yml` from annotations at compile-time. Several additional checks are also performed to ensure the correctness of the `plugin.yml`. When using `Scribe Maven Plugin`, values can be inferred directly from a project's `pom.xml`.
 
