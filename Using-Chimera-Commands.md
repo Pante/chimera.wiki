@@ -4,6 +4,7 @@ This guide provides a walkthrough of the creation of a _tell_ command using Chim
 
 Our _tell_ command allows a player to send a message to one or more other players. It's syntax is `/tell|t <player>|<players> <messages>`. Suggestions are provided for each argument. For `<player>` and `<players>`, it's the names of visible, online players. For `<messages>`, it's `Hello World!`. Lastly, the message, `Hello darkness my old friend` is displayed if no arguments are given.
 <br>
+<br>
 
 ### Creating the _tell_ command
 A command is represented by either a `Literal` or `LiteralCommandNode`. Both can contain an arbitrary number of arguments or child commands. It is recommended to use `Literal` as it may contain aliases and optional children. 
