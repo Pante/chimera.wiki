@@ -229,6 +229,7 @@ dispatcher.update();
 
 The results is the same as the one demonstrated in [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands#taking-the-tell-command-for-a-spin).
 <br>
+<br>
 
 ### Generated Source
 
