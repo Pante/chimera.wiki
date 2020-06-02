@@ -134,10 +134,7 @@ public class TellCommand {
     
 }
 ```
-
 <br>
-<br>
-
 
 ### Specifying the location of the generated source
 
@@ -154,3 +151,95 @@ public class TellCommand {
     // Contents omitted for brevity
 }
 ```
+<br>
+
+### Registering the command
+
+The final step after creating the command is to register the generated _tell_ command. Each class annotated with `@Command` will have a corresponding overloaded `of(...)` method that accepts an instance of the annotated class in the generated source file. All that needs to be done is import the generated source file and register the map returned by the corresponding method to `Dispatcher`
+
+Similarly, commands not registered in either `JavaPlugin.onLoad()` or `JavaPlugin.onEnable()` will only be available after `Dispatcher.update()` is called.
+
+```Java
+import com.karuslabs.commons.command.dispatcher.Dispatcher;
+import my.fancy.plugin.Commands;
+import my.fancy.plugin.TellCommand;
+
+Dispatcher dispatcher = Dispatcher.of(yourPlugin);
+dispatcher.register(Commands.of(new TellCommand()));
+// Only needed if called outside JavaPlugin.onLoad() or JavaPlugin.onEnable()
+dispatcher.update(); 
+```
+
+### Putting it together
+
+In the end, our _tell_ command should look like:
+```Java
+import com.karuslabs.commons.command.OptionalContext;
+import com.karuslabs.commons.command.aot.annotations.Command;
+import com.karuslabs.commons.command.aot.annotations.Bind;
+import com.karuslabs.commons.command.aot.annotations.Source;
+import com.karuslabs.commons.command.dispatcher.Dispatcher;
+import com.karuslabs.commons.command.types.PlayersType;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import java.util.List;
+import my.fancy.plugin.Commands;
+import my.fancy.plugin.TellCommand;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+
+@Source
+@Command({"tell|t <players> <message>"})
+public class TellCommand {
+
+    public static final @Bind({"<message>"}) ArgumentType<String> message = StringArgumentType.string();
+    public static final @Bind({"<message>"}) SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
+    public final @Bind({"<players>"}) PlayersType players = new PlayersType();
+    
+    // Binds a Command<CommandSender> to tell
+    @Bind("tell") 
+    public static int tell(CommandContext<CommandSender> context) {
+        context.getSource().sendMessage("Hello darkness my old friend");
+        return 1;
+    }
+    
+    
+    // Binds a Execution<CommandSender> to <messages>
+    @Bind("<message>")
+    public void send(CommandSender source, OptionalContext<CommandSender> context) {
+        List<Player> recipents = context.getArgument("players", List.class);
+        String entered = context.getArgument("message", String.class);
+        
+        recipents.forEach(p -> p.sendMessage(source.getName() + " says: " + entered));
+    }
+    
+}
+
+Dispatcher dispatcher = Dispatcher.of(yourPlugin);
+dispatcher.register(Commands.of(new TellCommand()));
+// Only needed if called outside JavaPlugin.onLoad() or JavaPlugin.onEnable()
+dispatcher.update(); 
+```
+<br>
+
+### Taking the _tell_ command for a spin
+
+It's the same as [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands#taking-the-tell-command-for-a-spin).
+
+### Generated Source
+
+For those interested, the generated `Commands` class looks something like:
+```Java
+TODO
+```
+<br>
+
+### Where to next?
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.6.0/commons/apidocs/index.html)
+* [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/).
+* [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
+* [Creating commands using annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations)
+* [Cookbook](https://github.com/Pante/chimera/wiki/cookbook)
