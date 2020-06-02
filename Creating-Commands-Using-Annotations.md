@@ -42,13 +42,115 @@ public class TellCommand {
 ```
 <br>
 
-### Binding a field and method to a command
+### Binding fields and methods to a command
 
 Fields and methods that represent an `ArgumentType<T>`, `Command<CommandSender>`, `Execution<CommanSender>`, `Predicate<CommandSender>` or `SuggestionProvider<CommandSender>` can all be bound to a command. To bind a field or method to a command, we must annotated the field or method with `@Bind` and declare the commands in the annotation.
 
 Fields annotated with `@Bind` must be public and final whereas methods annotated with `@Bind` must be public. Please see the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-must-fields-annotated-with-bind-be-public-and-final) for more information.
+
+Binding the `ArgumentTypes` to `<players>` and `<messages>`:
+```Java
+import com.karuslabs.commons.command.aot.annotations.Bind;
+import com.karuslabs.commons.command.aot.annotations.Command;
+import com.karuslabs.commons.command.types.PlayersType;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+
+@Command({"tell|t <players> <message>"})
+public class TellCommand {
+
+    public static final @Bind({"<message>"}) ArgumentType<String> message = StringArgumentType.string();
+    public final @Bind({"<players>"}) PlayersType players = new PlayersType();
+
+}
+```
+<br>
+
+Editing `TellCommand` to bind a `SuggestionProvider<CommandSender>` to `<message>`:
+```Java
+import com.karuslabs.commons.command.aot.annotations.Bind;
+import com.karuslabs.commons.command.aot.annotations.Command;
+import com.karuslabs.commons.command.types.PlayersType;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+import java.util.concurrent.CompletableFuture;
+import org.bukkit.command.CommandSender;
+
+@Command({"tell|t <players> <message>"})
+public class TellCommand {
+
+    // Other fields omitted for brevity 
+
+    // We can either bind a field
+    public static final @Bind({"<message>"}) SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
+    
+    // Or bind a method (in subsequent examples we will use the field instead since it is more concise)
+    @Bind({"<message>"})
+    public CompletableFuture<Suggestions> suggest(CommandContext<CommandSender> context, SuggestionsBuilder builder) {
+        return builder.suggest("\"Hello World!\"").buildFuture();
+    }
+
+}
+```
+<br>
+
+Editing `TellCommand` again to bind behaviour to `tell` and `<messaages>`:
+```Java
+import com.karuslabs.commons.command.OptionalContext;
+import com.karuslabs.commons.command.aot.annotations.Bind;
+import com.karuslabs.commons.command.aot.annotations.Command;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import java.util.List;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+
+@Command({"tell|t <players> <message>"})
+public class TellCommand {
+
+    // Fields omitted for brevity
+    
+    // Binds a Command<CommandSender> to tell
+    @Bind("tell") 
+    public static int tell(CommandContext<CommandSender> context) {
+        context.getSource().sendMessage("Hello darkness my old friend");
+        return 1;
+    }
+    
+    
+    // Binds a Execution<CommandSender> to <messages>
+    @Bind("<message>")
+    public void send(CommandSender source, OptionalContext<CommandSender> context) {
+        List<Player> recipents = context.getArgument("players", List.class);
+        String entered = context.getArgument("message", String.class);
+        
+        recipents.forEach(p -> p.sendMessage(source.getName() + " says: " + entered));
+    }
+    
+}
+```
+
 <br>
 <br>
 
-### 
 
+### Specifying the location of the generated source
+
+Commands created through annotations are parsed and used to generate a single Java source file at compile-time. To specify the location of the generated source file, we need to annotate a class with the `@Source` annotation. By default, if no location is declared in the `@Source` annotation, the source file will be generated in the same package as the annotated class as `Commands.java`.
+
+Annotating `TellCommand`:
+```Java
+import com.karuslabs.commons.command.aot.annotations.Command;
+import com.karuslabs.commons.command.aot.annotations.Source;
+
+@Source
+@Command({"tell|t <players> <message>"})
+public class TellCommand {
+    // Contents omitted for brevity
+}
+```
