@@ -255,9 +255,9 @@ public class Commands {
     public static Map<String, CommandNode<CommandSender>> of(com.karusmc.raster.TellCommand source) {
         var commands = new HashMap<String, CommandNode<CommandSender>>();
 
-        var command = Argument.of("message", com.karusmc.raster.TellCommand.message, source::send, REQUIREMENT, com.karusmc.raster.TellCommand.suggestions);
+        var command = new Argument<>("message", com.karusmc.raster.TellCommand.message, source::send, REQUIREMENT, com.karusmc.raster.TellCommand.suggestions);
 
-        var command0 = Argument.of("players", source.players, null, REQUIREMENT, null);
+        var command0 = new Argument<>("players", source.players, null, REQUIREMENT, null);
         command0.addChild(command);
 
         var command1 = new Literal<>("tell", com.karusmc.raster.TellCommand::tell, REQUIREMENT);
