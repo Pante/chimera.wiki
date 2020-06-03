@@ -227,7 +227,7 @@ dispatcher.update();
 
 ### Taking the _tell_ command for a spin
 
-The results is the same as the one demonstrated in [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands#taking-the-tell-command-for-a-spin).
+The results are the same as the one demonstrated in [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands#taking-the-tell-command-for-a-spin).
 <br>
 <br>
 
@@ -235,7 +235,40 @@ The results is the same as the one demonstrated in [getting started](https://git
 
 For those interested, the generated `Commands` class looks something like:
 ```Java
-TODO
+import com.karuslabs.commons.command.tree.nodes.*;
+
+import com.mojang.brigadier.tree.CommandNode;
+
+import java.util.*;
+import java.util.function.Predicate;
+
+import org.bukkit.command.CommandSender;
+
+
+/**
+ * This file was generated at 2020-06-03T13:06:03.378589600 using Chimera 4.6.1
+ */
+public class Commands {
+
+    private static final Predicate<CommandSender> REQUIREMENT = s -> true;
+
+    public static Map<String, CommandNode<CommandSender>> of(com.karusmc.raster.TellCommand source) {
+        var commands = new HashMap<String, CommandNode<CommandSender>>();
+
+        var command = Argument.of("message", com.karusmc.raster.TellCommand.message, source::send, REQUIREMENT, com.karusmc.raster.TellCommand.suggestions);
+
+        var command0 = Argument.of("players", source.players, null, REQUIREMENT, null);
+        command0.addChild(command);
+
+        var command1 = new Literal<>("tell", com.karusmc.raster.TellCommand::tell, REQUIREMENT);
+        Literal.alias(command1, "t");
+        command1.addChild(command0);
+
+        commands.put(command1.getName(), command1);
+        return commands;
+    }
+
+}
 ```
 <br>
 
