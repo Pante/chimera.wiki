@@ -35,7 +35,7 @@ No global namespace exists. Commands declared within the scope of one class cann
 ```Java
 import com.karuslabs.commons.command.aot.annotations.Command;
 
-@Command({"tell|t <player> <message"})
+@Command({"tell|t <player> <message>"})
 public class TellCommand {
 
 }
