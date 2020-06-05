@@ -217,7 +217,8 @@ public class TellCommand {
     }
     
 }
-
+```
+```Java
 Dispatcher dispatcher = Dispatcher.of(yourPlugin);
 dispatcher.register(Commands.of(new TellCommand()));
 // Only needed if called outside JavaPlugin.onLoad() or JavaPlugin.onEnable()
