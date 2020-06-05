@@ -6,7 +6,7 @@ This guide provides a walkthrough of the creation of the same _tell_ command in 
 
 To quote the description of the _tell_ command in [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands), 
 
-> Our _tell_ command allows a player to send a message to one or more other players. It's syntax is `/tell|t <player> | <players> <messages>`. Suggestions are provided for each argument. For `<player>` and `<players>`, it's the > names of visible, online players. For `<messages>`, it's `Hello World!`. Lastly, the message, `Hello darkness my old > friend` is displayed if no arguments are given.
+> Our _tell_ command allows a player to send a message to one or more other players. It's syntax is `/tell|t <players> <messages>`. Suggestions are provided for each argument. For `<players>`, it's the > names of visible, online players. For `<messages>`, it's `Hello World!`. Lastly, the message, `Hello darkness my old > friend` is displayed if no arguments are given.
 <br>
 
 ### Command Markup Language
