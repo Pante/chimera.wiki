@@ -1,6 +1,6 @@
 ### Overview
 
-Commands built through `CommandNodeBuilder`s can sometimes become a mess, especially if a command is complex. Command annotations aim to solve that issue by automatically binding fields and methods to commands, thereby eliminating the need to do so by hand. Command annotations were first introduced in 4.1.0 and subsequently overhauled in 4.6.0 to support ahead-of-time compilation. Annotations are parsed and then used to generate a corresponding Java source file at compile-time. Since everything is resolved at compile-time, there is zero reliance on reflection and hence minimal runtime overhead.
+Commands built through `CommandNodeBuilder`s can sometimes become a mess, especially if a command is complex. Command annotations aim to solve that issue by automatically binding fields and methods to commands, thereby eliminating the need to do so by hand. Command annotations were first introduced in 4.1.0 and subsequently overhauled in 4.7.0 to support ahead-of-time compilation. Annotations are parsed and then used to generate a corresponding Java source file at compile-time. Since everything is resolved at compile-time, there is zero reliance on reflection and hence minimal runtime overhead.
 
 This guide provides a walkthrough of the creation of the same _tell_ command in [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands) but using annotations instead.
 
@@ -247,7 +247,7 @@ import org.bukkit.command.CommandSender;
 
 
 /**
- * This file was generated at 2020-06-03T13:06:03.378589600 using Chimera 4.6.1
+ * This file was generated at 2020-06-03T13:06:03.378589600 using Chimera 4.7.0
  */
 public class Commands {
 
@@ -274,7 +274,7 @@ public class Commands {
 <br>
 
 ### Where to next?
-* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.6.0/commons/apidocs/index.html)
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.7.0/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/).
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
 * [Creating commands using annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations)
