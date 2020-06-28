@@ -4,7 +4,7 @@ Scribe Standalone is an annotation processor that generates a `plugin.yml`. To u
 
 [![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/scribe-standalone/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/scribe-standalone)
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/scribe-standalone/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/scribe-standalone)
-[![javadoc](https://img.shields.io/badge/javadoc-4.5.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.5.0/scribe/scribe-standalone/apidocs/index.html)
+[![javadoc](https://img.shields.io/badge/javadoc-4.7.0-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/4.7.0/scribe/scribe-standalone/apidocs/index.html)
 ```XML
 
 <repository>
@@ -17,7 +17,7 @@ Scribe Standalone is an annotation processor that generates a `plugin.yml`. To u
   <dependency>
       <groupId>com.karuslabs</groupId>
       <artifactId>scribe-standalone</artifactId>
-      <version>4.5.0</version>
+      <version>4.7.0</version>
   </dependency>
 </dependencies>
 ```
