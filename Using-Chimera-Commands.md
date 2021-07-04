@@ -13,17 +13,33 @@ To use Chimera, include the `commons` library in your project's `pom.xml`
 [![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/typist)
 [![javadoc](https://img.shields.io/badge/javadoc-latest-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/index.html)
 ```XML
-<repository>
-  <id>chimera-releases</id>
-  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
-</repository>
+<repositories>         
+    <repository>
+        <id>chimera-releases</id>
+        <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
+    </repository>
 
-<dependency>
-    <groupId>com.karuslabs</groupId>
-    <artifactId>commons</artifactId>
-    <version>5.0.0</version>
-    <scope>compile</scope>
-</dependency>
+    <repository>
+        <id>minecraft-libraries</id>
+        <url>https://libraries.minecraft.net</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.mojang</groupId>
+        <artifactId>brigadier</artifactId>
+        <version>1.0.17</version>
+        <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>com.karuslabs</groupId>
+        <artifactId>commons</artifactId>
+        <version>${project.version}</version>
+        <scope>compile</scope>
+    </dependency>
+</dependencies>
 ```
 
 ### Creating the _tell_ command
