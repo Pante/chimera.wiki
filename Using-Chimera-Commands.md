@@ -6,6 +6,25 @@ Our _tell_ command allows a player to send a message to one or more other player
 <br>
 <br>
 
+### Setting up the project
+To use Chimera, include the `commons` library in your project's `pom.xml`
+
+[![releases-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-releases/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-releases/com/karuslabs/typist)
+[![snapshots-maven](https://img.shields.io/maven-metadata/v/https/repo.karuslabs.com/repository/chimera-snapshots/com/karuslabs/chimera/maven-metadata.xml.svg)](https://repo.karuslabs.com/service/rest/repository/browse/chimera-snapshots/com/karuslabs/typist)
+[![javadoc](https://img.shields.io/badge/javadoc-latest-brightgreen.svg)](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/index.html)
+```XML
+<repository>
+  <id>chimera-releases</id>
+  <url>https://repo.karuslabs.com/repository/chimera-releases/</url>
+</repository>
+
+<dependency>
+    <groupId>com.karuslabs</groupId>
+    <artifactId>commons</artifactId>
+    <version>5.0.0</version>
+</dependency>
+```
+
 ### Creating the _tell_ command
 A command is represented by either a `Literal` or `LiteralCommandNode`. Both can contain an arbitrary number of arguments or child commands. It is recommended to use `Literal` as it may contain aliases and optional children. 
 
