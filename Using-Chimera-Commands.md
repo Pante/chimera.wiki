@@ -153,7 +153,7 @@ Entering `/tell "@r, PanteLegacy" "Hello World!"` in-game yields:
 <br>
 
 ### Where to next?
-* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/4.7.0/commons/apidocs/index.html)
+* [Chimera javadocs](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/index.html)
 * [Brigadier javadocs](https://repo.karuslabs.com/repository/brigadier/).
 * [Creating custom `ArgumentType`s](https://github.com/Pante/Chimera/wiki/creating-custom-argumenttypes).
 * [Creating commands using annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations)
