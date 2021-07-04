@@ -64,11 +64,11 @@ A command is a sequence of arguments and literals that should start with a liter
 
 That's all, it wasn't too bad was it? In addition, the library will also catch syntax errors during compilation and provide explanations to help you fix the mistake. In most cases, the feedback is almost instantaneous.
 
-![Example 1](https://gfycat.com/consciouspoisediaerismetalmark)
+![Example 1](https://i.imgur.com/im6XGBi.gif)
 
-![Example 2](https://gfycat.com/saltymintyleopard)
+![Example 2](https://i.imgur.com/4gI73KN.gif)
 
-![Example 3](https://gfycat.com/pettyheavyaurochs)
+![Example 3](https://i.imgur.com/Y8bCpPo.gif)
  
 
 For programming language nerds, the [ABNF](https://en.wikipedia.org/wiki/Augmented_Backus–Naur_form) for the markup language is:
