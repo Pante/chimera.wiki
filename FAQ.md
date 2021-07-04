@@ -1,13 +1,15 @@
-### Why does the project require Java 11 and above?
+### ~~Why does the project require Java 11 and above?~~
 
-Chimera uses several new APIs and language features introduced in Java 9 & above.
-* Collection factory methods, i.e. `List.of(...)`, `Set.of(...)`, `Map.of(...)`
-* Local type inference
-* [`VarHandle`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/VarHandle.html) API introduced to modify inaccessible fields in Brigadier classes
+~~Chimera uses several new APIs and language features introduced in Java 9 & above.~~
+* ~~Collection factory methods, i.e. `List.of(...)`, `Set.of(...)`, `Map.of(...)`~~
+* ~~Local type inference~~
+* ~~[`VarHandle`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/VarHandle.html) API introduced to modify inaccessible fields in Brigadier classes~~
 
-We _could_ use Java 10, or Java 9 if we refrain from using local type inference. However, neither has LTS and are no longer supported. Hence Java 11 which has LTS as the minimum required version.
+~~We _could_ use Java 10, or Java 9 if we refrain from using local type inference. However, neither has LTS and are no longer supported. Hence Java 11 which has LTS as the minimum required version.~~
 
-We understand that most servers and plugins are using Java 8; that most developers cannot/will not use the library. Nevertheless, we stand by our decision to use Java 11. We encourage developers and server owners to upgrade to Java 11+ to leverage on the improvements to the language and JVM over the 6 years since Java 8 was released.
+~~We understand that most servers and plugins are using Java 8; that most developers cannot/will not use the library. Nevertheless, we stand by our decision to use Java 11. We encourage developers and server owners to upgrade to Java 11+ to leverage on the improvements to the language and JVM over the 6 years since Java 8 was released.~~
+
+Spigot now requires Java 16, it's been a good 4 years since we started, I'm happy now.
 <br>
 <br>
 ### What is Chimera's deprecation & Minecraft version support policy?
