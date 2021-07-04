@@ -36,7 +36,7 @@ To use Chimera, include the `commons` library in your project's `pom.xml`
     <dependency>
         <groupId>com.karuslabs</groupId>
         <artifactId>commons</artifactId>
-        <version>${project.version}</version>
+        <version>5.0.0</version>
         <scope>compile</scope>
     </dependency>
 </dependencies>
