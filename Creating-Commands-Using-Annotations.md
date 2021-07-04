@@ -100,12 +100,14 @@ public class TellCommand {
 
 Fields and methods that represent an `ArgumentType<T>`, `Command<CommandSender>`, `Execution<CommanSender>`, `Predicate<CommandSender>` or `SuggestionProvider<CommandSender>` can all be bound to a command. To bind a field or method to a command, we must annotated the field or method with `@Bind` and declare the commands in the annotation.
 
-Fields annotated with `@Bind` must be public and final whereas methods annotated with `@Bind` must be public. Please see the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-must-fields-annotated-with-bind-be-public-and-final) for more information.
+Fields annotated with `@Bind` must be public and final whereas methods annotated with `@Bind` must be public. Please see the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-must-fields-annotated-with-bind-be-public-and-final) for more information. 
+
+Fields and methods can be bound to commands that match a given pattern or specific commands. A pattern is defined as a sequence of literals and arguments. The annotated target will be bound to the last argument or literal in said sequence. For example, given the command, `a <b> c <d>`, an annotated target with the pattern, `<b> c`, will be bound to `c`.
 
 Binding the `ArgumentTypes` to `<players>` and `<messages>`:
 ```Java
-import com.karuslabs.commons.command.aot.annotations.Bind;
-import com.karuslabs.commons.command.aot.annotations.Command;
+import com.karuslabs.typist.annotations.Bind;
+import com.karuslabs.typist.annotations.Command;
 import com.karuslabs.commons.command.types.PlayersType;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -113,8 +115,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 @Command({"tell|t <players> <message>"})
 public class TellCommand {
 
-    public static final @Bind({"<message>"}) ArgumentType<String> message = StringArgumentType.string();
-    public final @Bind({"<players>"}) PlayersType players = new PlayersType();
+    public static final @Bind(pattern = {"<message>"}) ArgumentType<String> message = StringArgumentType.string();
+    public final @Bind({"tell <players>"}) PlayersType players = new PlayersType();
 
 }
 ```
@@ -122,8 +124,8 @@ public class TellCommand {
 
 Editing `TellCommand` to bind a `SuggestionProvider<CommandSender>` to `<message>`:
 ```Java
-import com.karuslabs.commons.command.aot.annotations.Bind;
-import com.karuslabs.commons.command.aot.annotations.Command;
+import com.karuslabs.typist.annotations.Bind;
+import com.karuslabs.typist.annotations.Command;
 import com.karuslabs.commons.command.types.PlayersType;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -140,10 +142,10 @@ public class TellCommand {
     // Other fields omitted for brevity 
 
     // We can either bind a field
-    public static final @Bind({"<message>"}) SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
+    public static final @Bind({pattern = "<message>"}) SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
     
     // Or bind a method (in subsequent examples we will use the field instead since it is more concise)
-    @Bind({"<message>"})
+    @Bind(pattern = {"<message>"})
     public CompletableFuture<Suggestions> suggest(CommandContext<CommandSender> context, SuggestionsBuilder builder) {
         return builder.suggest("\"Hello World!\"").buildFuture();
     }
@@ -155,8 +157,9 @@ public class TellCommand {
 Editing `TellCommand` again to bind behaviour to `tell` and `<messaages>`:
 ```Java
 import com.karuslabs.commons.command.OptionalContext;
-import com.karuslabs.commons.command.aot.annotations.Bind;
-import com.karuslabs.commons.command.aot.annotations.Command;
+import com.karuslabs.typist.annotations.Bind;
+import com.karuslabs.typist.annotations.Command;
+import com.karuslabs.typist.annotations.Let;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import java.util.List;
@@ -178,28 +181,28 @@ public class TellCommand {
     
     
     // Binds a Execution<CommandSender> to <messages>
-    @Bind("<message>")
-    public void send(CommandSender source, OptionalContext<CommandSender> context) {
-        List<Player> recipents = context.getArgument("players", List.class);
-        String entered = context.getArgument("message", String.class);
-        
-        recipents.forEach(p -> p.sendMessage(source.getName() + " says: " + entered));
+    @Bind(pattern = {"<message>"})
+    public void send(CommandSender source, OptionalContext<CommandSender> context, @Let("<players>") List<Player> recipients, @Let String message) {
+        recipients.forEach(p -> p.sendMessage(source.getName() + " says: " + message));
     }
     
 }
 ```
+What are those `@Let` thingamajigs? Annotating a method parameter with `@Let` is syntax-sugar for retrieving an argument's value. In the above code snippet, `recipients` retrieves the value of `tell|t <players>` which we declared earlier to be a list of players. If the annotated method parameter's name matches the retrieved argument, the argument name in `@Let` can be omitted. Since the `message` method parameter matches both the name and type of `tell|t <players> <message>`, we don't have to explicitly specify an argument for `@Let`.
+
+
 <br>
 
 ### Specifying the location of the generated source
 
-Commands created through annotations are parsed and used to generate a single Java source file at compile-time. To specify the location of the generated source file, we need to annotate a class with the `@Source` annotation. By default, if no location is declared in the `@Source` annotation, the source file will be generated in the same package as the annotated class as `Commands.java`.
+Commands created through annotations are parsed and used to generate a single Java source file at compile-time. To specify the location of the generated source file, we need to annotate a class with the `@Source` annotation. By default, if no location is declared in the `@Pack` annotation, the source file will be generated in the same package as the annotated class as `Commands.java`.
 
 Annotating `TellCommand`:
 ```Java
-import com.karuslabs.commons.command.aot.annotations.Command;
-import com.karuslabs.commons.command.aot.annotations.Source;
+import com.karuslabs.typist.annotations.Command;
+import com.karuslabs.typist.annotations.Pack;
 
-@Source
+@Pack(age = "my.fancy.pack")
 @Command({"tell|t <players> <message>"})
 public class TellCommand {
     // Contents omitted for brevity
@@ -215,7 +218,7 @@ Similarly, commands not registered in either `JavaPlugin.onLoad()` or `JavaPlugi
 
 ```Java
 import com.karuslabs.commons.command.dispatcher.Dispatcher;
-import my.fancy.plugin.Commands;
+import my.fancy.pack.Commands;
 import my.fancy.plugin.TellCommand;
 
 Dispatcher dispatcher = Dispatcher.of(yourPlugin);
@@ -229,29 +232,30 @@ dispatcher.update();
 In the end, our _tell_ command should look like:
 ```Java
 import com.karuslabs.commons.command.OptionalContext;
-import com.karuslabs.commons.command.aot.annotations.Command;
-import com.karuslabs.commons.command.aot.annotations.Bind;
-import com.karuslabs.commons.command.aot.annotations.Source;
-import com.karuslabs.commons.command.dispatcher.Dispatcher;
 import com.karuslabs.commons.command.types.PlayersType;
+
+import com.karuslabs.typist.annotations.Bind;
+import com.karuslabs.typist.annotations.Command;
+import com.karuslabs.typist.annotations.Let;
+import com.karuslabs.typist.annotations.Pack;
+
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+
 import java.util.List;
-import my.fancy.plugin.Commands;
-import my.fancy.plugin.TellCommand;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
 
 @Pack
 @Command({"tell|t <players> <message>"})
 public class TellCommand {
 
-    public static final @Bind({"<message>"}) ArgumentType<String> message = StringArgumentType.string();
-    public static final @Bind({"<message>"}) SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
-    public final @Bind({"<players>"}) PlayersType players = new PlayersType();
+    public static final @Bind({pattern = "<message>"}) ArgumentType<String> message = StringArgumentType.string();
+    public static final @Bind(pattern = {"<message>"}) SuggestionProvider<CommandSender> suggestions = (context, builder) -> builder.suggest("\"Hello World!\"").buildFuture();
+    public final @Bind({"tell <players>"}) PlayersType players = new PlayersType();
     
     // Binds a Command<CommandSender> to tell
     @Bind("tell") 
@@ -262,12 +266,9 @@ public class TellCommand {
     
     
     // Binds a Execution<CommandSender> to <messages>
-    @Bind("<message>")
-    public void send(CommandSender source, OptionalContext<CommandSender> context) {
-        List<Player> recipents = context.getArgument("players", List.class);
-        String entered = context.getArgument("message", String.class);
-        
-        recipents.forEach(p -> p.sendMessage(source.getName() + " says: " + entered));
+    @Bind(pattern = "<message>")
+    public void send(CommandSender source, OptionalContext<CommandSender> context, @Let("<players>") List<Player> recipents, @Let String message) {
+        recipents.forEach(p -> p.sendMessage(source.getName() + " says: " + message));
     }
     
 }
@@ -278,6 +279,7 @@ dispatcher.register(Commands.of(new TellCommand()));
 // Only needed if called outside JavaPlugin.onLoad() or JavaPlugin.onEnable()
 dispatcher.update(); 
 ```
+The same fully working example is provided in [Typist Example Plugin](https://github.com/Pante/chimera/tree/master/typist-example-plugin)
 <br>
 
 ### Taking the _tell_ command for a spin
@@ -288,10 +290,17 @@ The results are the same as the one demonstrated in [getting started](https://gi
 
 ### Generated Source
 
-For those interested, the generated `Commands` class looks something like:
+For those interested, the generated `Commands` class looks something like (this sample differs a little since it's taken from the example plugin):
 ```Java
+package com.karuslabs.example.plugin.commands;
+
+// CHECKSTYLE:OFF
+
+import com.karuslabs.commons.command.Execution;
 import com.karuslabs.commons.command.tree.nodes.*;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.CommandNode;
 
 import java.util.*;
@@ -299,30 +308,51 @@ import java.util.function.Predicate;
 
 import org.bukkit.command.CommandSender;
 
-
 /**
- * This file was generated at 2020-06-03T13:06:03.378589600 using Chimera 4.7.0
+ * This file was generated at 2021-07-04T21:24:56.749689600 using Chimera 5.0.0-SNAPSHOT
  */
 public class Commands {
-
     private static final Predicate<CommandSender> REQUIREMENT = s -> true;
 
-    public static Map<String, CommandNode<CommandSender>> of(com.karusmc.raster.TellCommand source) {
+    public static Map<String, CommandNode<CommandSender>> of(com.karuslabs.typist.example.plugin.TellCommand source) {
         var commands = new HashMap<String, CommandNode<CommandSender>>();
+        var command0 = new Argument<>(
+            "message",
+            com.karuslabs.typist.example.plugin.TellCommand.message,
+            "",
+            (sender, context) -> {
+                var players1 = context.getArgument("players", java.util.List.class);
+                var message2 = context.getArgument("message", java.lang.String.class);
+                source.send(sender, context, players1, message2);
+            },
+            REQUIREMENT,
+            com.karuslabs.typist.example.plugin.TellCommand.suggestions
+        );
 
-        var command = new Argument<>("message", com.karusmc.raster.TellCommand.message, source::send, REQUIREMENT, com.karusmc.raster.TellCommand.suggestions);
+        var command3 = new Argument<>(
+            "players",
+            source.players,
+            "",
+            null,
+            REQUIREMENT,
+            null
+        );
+        command3.addChild(command0);
 
-        var command0 = new Argument<>("players", source.players, null, REQUIREMENT, null);
-        command0.addChild(command);
+        var command4 = new Literal<>(
+            "typist:tell",
+            "",
+            (context) -> {
+                return com.karuslabs.typist.example.plugin.TellCommand.tell(context);
+            },
+            REQUIREMENT
+        );
+        Literal.alias(command4, "typist:t");
+        command4.addChild(command3);
+        commands.put(command4.getName(), command4);
 
-        var command1 = new Literal<>("tell", com.karusmc.raster.TellCommand::tell, REQUIREMENT);
-        Literal.alias(command1, "t");
-        command1.addChild(command0);
-
-        commands.put(command1.getName(), command1);
         return commands;
     }
-
 }
 ```
 <br>
