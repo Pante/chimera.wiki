@@ -58,6 +58,8 @@ Literal<CommandSender> tell = Literal.of("tell").alias("t")
 
 ### Creating the `<player>`, `<players>` and `<message>` arguments
 
+> **WARNING: It is recommended to use [`WordType.word()`](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/com/karuslabs/commons/command/types/WordType.html#word()) instead of `StringArgument.word()`, and [`Readers.unquoted(StringReader)`](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/com/karuslabs/commons/command/Readers.html#unquoted(com.mojang.brigadier.StringReader)) instead of `StringReader.readUnquoted()`. See the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-do-arguments-throw-an-error-when-given-an-input-with-special-characters) for more information.** 
+
 An argument is represented by either a `Argument` or `ArgumentCommandNode`. Both contain an `ArgumentType` that is used to resolve a string to a type. An `SuggestionProvider` can also optionally be used to provide completion suggestions. It is recommended to use `Argument`.
 
 An `Argument` can be created through a builder returned by `Argument.<CommandSender>builder(name, type)` or  `Argument.of(name, type)`.
