@@ -39,14 +39,14 @@ To create commands using annotations, include the `Typist` library in the projec
     <dependency>
         <groupId>com.karuslabs</groupId>
         <artifactId>commons</artifactId>
-        <version>5.0.0</version>
+        <version>5.1.0</version>
         <scope>compile</scope>
     </dependency>
 
     <dependency>
         <groupId>com.karuslabs</groupId>
         <artifactId>typist</artifactId>
-        <version>5.0.0</version>
+        <version>5.1.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
