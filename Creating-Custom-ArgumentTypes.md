@@ -1,6 +1,9 @@
 #### Existing `ArgumentType`s & Limitations
 Before creating a custom `ArgumentType`, check if the type is available in either [Chimera](https://repo.karuslabs.com/repository/chimera/4.7.0/commons/apidocs/com/karuslabs/commons/command/types/package-summary.html) or [Brigadier](https://repo.karuslabs.com/repository/brigadier/com/mojang/brigadier/arguments/package-summary.html).
 
+
+> **WARNING: It is recommended to use [`WordType.word()`](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/com/karuslabs/commons/command/types/WordType.html#word()) instead of `StringArgument.word()`, and [`Readers.unquoted(StringReader)`](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/com/karuslabs/commons/command/Readers.html#unquoted(com.mojang.brigadier.StringReader)) instead of `StringReader.readUnquoted()`. See the [FAQ](https://github.com/Pante/Chimera/wiki/faq#why-do-arguments-throw-an-error-when-given-an-input-with-special-characters) for more information.** 
+
 A custom `ArgumentType` can suggest completions and parse a string into a type. Due to how the client processes `ArgumentType`s, injecting a custom `ArgumentType` that is not native to NMS and Brigadier will cause the client to disconnect. Hence, a custom type  must be mapped to a native type that is recognizable by the client. However, this limits the potential of custom types.
 
 ***
