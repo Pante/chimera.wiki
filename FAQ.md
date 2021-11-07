@@ -12,6 +12,14 @@
 Spigot now requires Java 16, it's been a good 4 years since we started, I'm happy now.
 <br>
 <br>
+### Why do arguments throw an error when given an input with special characters?
+`StringArgument.word()` relies on `StringReader.readUnquotedString()` which does not parse non-ASCII characters properly. See this [issue](https://github.com/Mojang/brigadier/issues/103) for more information.
+
+It is recommended to use [`WordType.word()`](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/com/karuslabs/commons/command/types/WordType.html#word()) instead of `StringArgument.word()`, and [`Readers.unquoted(StringReader)`](https://repo.karuslabs.com/repository/chimera/latest/commons/apidocs/com/karuslabs/commons/command/Readers.html#unquoted(com.mojang.brigadier.StringReader)) instead of `StringReader.readUnquoted()`. 
+
+
+<br>
+<br>
 ### What is Chimera's deprecation & Minecraft version support policy?
 
 The project is stable and breaking API changes are extremely unlikely. That being said, breaking changes may be introduced in major or minor releases.
