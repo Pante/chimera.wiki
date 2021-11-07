@@ -19,6 +19,7 @@ Please read [using commands](https://github.com/Pante/Chimera/wiki/using-chimera
 
 | Chimera Version | Minecraft Version |
 |-----------------|-------------------|
+| 5.1.0           | 1.17.1            |
 | 5.0.0           | 1.17.0            |
 | 4.9.0-SNAPSHOT  | 1.16.4            |
 | 4.8.0           | 1.16.3            |
@@ -44,7 +45,7 @@ Please read [using commands](https://github.com/Pante/Chimera/wiki/using-chimera
 <dependency>
     <groupId>com.karuslabs</groupId>
     <artifactId>annotations</artifactId>
-    <version>5.0.0</version>
+    <version>5.1.0</version>
 </dependency>
 ```
 ***
@@ -56,7 +57,7 @@ Please read [using commands](https://github.com/Pante/Chimera/wiki/using-chimera
 <dependency>
     <groupId>com.karuslabs</groupId>
     <artifactId>commons</artifactId>
-    <version>5.0.0</version>
+    <version>5.1.0</version>
 </dependency>
 ```
 
@@ -69,6 +70,6 @@ Please read [using commands](https://github.com/Pante/Chimera/wiki/using-chimera
 <dependency>
     <groupId>com.karuslabs</groupId>
     <artifactId>typist</artifactId>
-    <version>5.0.0</version>
+    <version>5.1.0</version>
 </dependency>
 ```
