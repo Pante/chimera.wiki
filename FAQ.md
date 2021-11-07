@@ -12,6 +12,7 @@
 Spigot now requires Java 16, it's been a good 4 years since we started, I'm happy now.
 <br>
 <br>
+
 ### Why do arguments throw an error when given an input with special characters?
 `StringArgument.word()` relies on `StringReader.readUnquotedString()` which does not parse non-ASCII characters properly. See this [issue](https://github.com/Mojang/brigadier/issues/103) for more information.
 
