@@ -2,6 +2,10 @@
 
 This guide provides a walkthrough of the creation of a _tell_ command using Chimera's `Builder`s. If you prefer to use annotations, please view [using annotations](https://github.com/Pante/Chimera/wiki/creating-commands-using-annotations) instead.
 
+>
+> :warning: **Do not define commands in the `plugin.yml`**: Due to changes in Spigot 1.19, doing so will cause commands to be unregistered
+>
+
 Our _tell_ command allows a player to send a message to one or more other players. It's syntax is `/tell|t <players> <messages>`. Suggestions are provided for each argument. For `<player>` and `<players>`, it's the names of visible, online players. For `<messages>`, it's `Hello World!`. Lastly, the message, `Hello darkness my old friend` is displayed if no arguments are given.
 <br>
 <br>
