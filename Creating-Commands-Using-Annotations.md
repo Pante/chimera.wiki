@@ -2,6 +2,10 @@
 
 Commands built through `CommandNodeBuilder`s can sometimes become a mess, especially if a command is complex. Command annotations aim to solve that issue by automatically binding fields and methods to commands, thereby eliminating the need to do so by hand. Command annotations were first introduced in `4.1.0` and most recently overhauled in `5.0.0`. Annotations are parsed and then used to generate a corresponding Java source file at compile-time. Since everything is resolved at compile-time, there is zero reliance on reflection and hence minimal runtime overhead.
 
+>
+> :warning: **Do not define commands in the `plugin.yml`**: Due to changes in Spigot 1.19, doing so will cause commands to be unregistered
+>
+
 This guide provides a walkthrough of the creation of the same _tell_ command in [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands) but using annotations instead.
 
 To quote the description of the _tell_ command in [getting started](https://github.com/Pante/Chimera/wiki/using-chimera-commands), 
